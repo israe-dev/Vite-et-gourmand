@@ -63,6 +63,26 @@ return [
                 (PHP_VERSION_ID >= 80500 ? Mysql::ATTR_SSL_CA : PDO::MYSQL_ATTR_SSL_CA) => env('MYSQL_ATTR_SSL_CA'),
             ]) : [],
         ],
+// Compte réservé aux migrations ponctuelles : php artisan migrate --database=mysql_migration
+        'mysql_migration' => [
+            'driver' => 'mysql',
+            'host' => env('DB_HOST', '127.0.0.1'),
+            'port' => env('DB_PORT', '3306'),
+            'database' => env('DB_DATABASE', 'vite_gourmand_ecf'),
+            'username' => env('DB_MIGRATION_USERNAME', 'vg_migration'),
+            'password' => env('DB_MIGRATION_PASSWORD', ''),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'strict' => true,
+            'engine' => 'InnoDB',
+        ],
+
+        'mongodb' => [
+            'driver' => 'mongodb',
+            'dsn' => env('MONGODB_URI', 'mongodb://127.0.0.1:27017'),
+            'database' => env('MONGODB_DATABASE', 'vite_gourmand_ecf'),
+        ],
 
         'mariadb' => [
             'driver' => 'mariadb',
