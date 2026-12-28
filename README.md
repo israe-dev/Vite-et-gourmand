@@ -1,12 +1,12 @@
 # Vite & Gourmand
 
-Application web de commande de menus traiteur pour **Vite & Gourmand**, entreprise localisé à Bordaux tenue par Julie et José.
+Application web de commande de menus traiteur pour **Vite & Gourmand**, entreprise localisé à Bordeaux tenue par Julie et José.
 
 ## Technologies
 
 | Rôle | Technologie |
 |---|---|
-| Back-end | PHP 8.2 ou plus, Laravel 12 |
+| Back-end | PHP 8.2, Laravel 12 |
 | Base relationnelle | MariaDB 10.4+ ou MySQL 8.0.16+ |
 | Base NoSQL | MongoDB (local ou Atlas), paquet `mongodb/laravel-mongodb` 5 |
 | Front-end | Blade, JavaScript |
@@ -15,8 +15,8 @@ Application web de commande de menus traiteur pour **Vite & Gourmand**, entrepri
 
 - PHP 8.2 ou plus, avec `pdo_mysql`, `mbstring`, `openssl` et **`mongodb` 2.5 ou plus**
 - Composer 2
-- MariaDB ou MySQL (par exemple celui de XAMPP)
-- MongoDB en local, ou un cluster MongoDB Atlas gratuit
+- MariaDB ou MySQL (XAMPP)
+- MongoDB en local, ou un cluster MongoDB Atlas
 - MongoDB Compass, pour importer les statistiques sans ligne de commande
 
 Vérifier l'extension MongoDB :
@@ -34,7 +34,7 @@ Sous Windows PowerShell, lancez les commandes une par une.
 ### 1. Récupérer le projet
 
 ```bash
-git clone URL_DU_DEPOT vite-et-gourmand
+git clone https://github.com/israe-dev/Vite-et-gourmand.git
 cd vite-et-gourmand
 composer install
 ```
