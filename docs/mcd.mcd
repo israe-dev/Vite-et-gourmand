@@ -1,0 +1,69 @@
+:
+:
+:
+:
+AVIS: id_avis, note, commentaire, statut, date modération
+:
+:
+:
+:
+
+:
+PRET MATERIEL: id_pret, description, date prêt, date limite retour, date retour, montant pénalité, date pénalité
+PRETER, 01 COMMANDE, 11 PRET MATERIEL
+NOTER, 01 COMMANDE, 11 AVIS
+ANNULER, 0N UTILISATEUR, 01 COMMANDE
+MODERER, 0N UTILISATEUR, 01 AVIS
+:
+:
+:
+
+:
+PAIEMENT: id_paiement, fournisseur, référence externe, montant, statut, date paiement
+REGLER, 0N COMMANDE, 11 PAIEMENT
+COMMANDE: id_commande, référence, date commande, statut, nb personnes, date prestation, heure livraison, adresse livraison, distance km, prix unitaire, taux remise, prix menu, prix livraison, motif annulation, mode contact annulation
+PASSER, 0N UTILISATEUR, 11 COMMANDE
+UTILISATEUR: id_utilisateur, nom, prénom, email, mot de passe haché, téléphone, adresse, code postal, ville, actif
+POSSEDER, 0N ROLE, 11 UTILISATEUR
+ROLE: id_role, code, libellé
+:
+
+:
+:
+CONCERNER, 0N MENU, 11 COMMANDE
+TRACER, 1N COMMANDE, 11 HISTORIQUE STATUT
+HISTORIQUE STATUT: id_historique, statut, date et heure
+MODIFIER, 0N UTILISATEUR, 01 HISTORIQUE STATUT
+:
+:
+:
+
+REGIME: id_regime, libellé
+ADAPTER, 0N REGIME, 11 MENU
+MENU: id_menu, titre, description, conditions, nb personnes minimum, prix par personne, délai commande, stock commandes, actif
+QUALIFIER, 0N THEME, 11 MENU
+THEME: id_theme, libellé
+:
+:
+:
+:
+
+:
+ILLUSTRER, 11 IMAGE, 0N MENU
+COMPOSER, 1N MENU, 0N PLAT
+PLAT: id_plat, nom, type, description, photo, actif
+CONTENIR, 0N PLAT, 0N ALLERGENE
+ALLERGENE: id_allergene, libellé
+:
+:
+HORAIRE: id_horaire, jour, heure ouverture, heure fermeture
+
+:
+IMAGE: id_image, chemin, texte alternatif, ordre
+:
+:
+:
+:
+:
+:
+:
