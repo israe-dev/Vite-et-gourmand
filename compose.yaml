@@ -1,0 +1,86 @@
+name: vg-lot2
+
+services:
+  app:
+    build: .
+    image: vg-lot2-app
+    ports:
+      - "127.0.0.1:8080:80"
+    environment:
+      APP_NAME: "Vite & Gourmand"
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_KEY: "${APP_KEY:?APP_KEY manque dans .env}"
+      APP_URL: http://localhost:8080
+      APP_LOCALE: fr
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: "3306"
+      DB_DATABASE: vite_gourmand_ecf
+      DB_USERNAME: vg_app
+      DB_PASSWORD: "${DB_PASSWORD:?DB_PASSWORD manque dans .env}"
+      DB_TEST_PASSWORD: "${DB_TEST_PASSWORD:?DB_TEST_PASSWORD manque dans .env}"
+      MONGODB_URI: mongodb://mongo:27017
+      MONGODB_DATABASE: vite_gourmand_ecf
+      SESSION_DRIVER: database
+      SESSION_ENCRYPT: "true"
+      CACHE_STORE: database
+      QUEUE_CONNECTION: sync
+      FILESYSTEM_DISK: public
+      MAIL_MAILER: log
+      LOG_CHANNEL: stderr
+    depends_on:
+      db:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1/up"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  db:
+    image: mariadb:10.11
+    ports:
+      - "127.0.0.1:3307:3306"
+    environment:
+      TZ: Europe/Paris
+      MARIADB_ROOT_HOST: localhost
+      MARIADB_ROOT_PASSWORD: "${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD manque dans .env}"
+      VG_APP_PASSWORD: "${DB_PASSWORD:?DB_PASSWORD manque dans .env}"
+      VG_TEST_PASSWORD: "${DB_TEST_PASSWORD:?DB_TEST_PASSWORD manque dans .env}"
+    volumes:
+      - db_donnees:/var/lib/mysql
+      - ./docker/db/10-init.sh:/docker-entrypoint-initdb.d/10-init.sh:ro
+      - ./database/sql/01_schema.sql:/lot1/01_schema.sql:ro
+      - ./database/sql/02_donnees.sql:/lot1/02_donnees.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+
+  mongo:
+    image: mongo:8.0
+    ports:
+      - "127.0.0.1:27018:27017"
+    volumes:
+      - mongo_donnees:/data/db
+      - mongo_config:/data/configdb
+      - ./docker/mongo/10-init.sh:/docker-entrypoint-initdb.d/10-init.sh:ro
+      - ./database/nosql/01_collection.js:/lot1/01_collection.js:ro
+      - ./database/nosql/commandes_stats.json:/lot1/commandes_stats.json:ro
+    healthcheck:
+      test: ["CMD", "mongosh", "mongodb://mongo:27017", "--quiet", "--eval", "quit(db.adminCommand({ ping: 1 }).ok ? 0 : 1)"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+volumes:
+  db_donnees:
+  mongo_donnees:
+  mongo_config:
