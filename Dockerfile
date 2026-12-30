@@ -10,7 +10,9 @@ RUN apt-get update \
     && mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 
 # Apache ne sert que le dossier public.
+# Son journal garde %U (chemin sans le « ? ») : le jeton de mot de passe n'y est pas écrit.
 RUN sed -ri 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf \
+    && sed -ri 's!access.log combined!access.log "%h %t %m %U %>s %b"!' /etc/apache2/sites-available/000-default.conf \
     && echo 'ServerName localhost' > /etc/apache2/conf-available/nom.conf \
     && a2enconf nom \
     && a2enmod rewrite
