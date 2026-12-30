@@ -1,6 +1,6 @@
 # Vite & Gourmand
 
-Application web de commande de menus traiteur pour **Vite & Gourmand**, entreprise localisé à Bordeaux tenue par Julie et José.
+Application web de commande de menus traiteur pour **Vite & Gourmand**, entreprise localisée à Bordeaux tenue par Julie et José.
 
 ## Technologies
 
@@ -34,7 +34,7 @@ Sous Windows PowerShell, lancez les commandes une par une.
 ### 1. Récupérer le projet
 
 ```bash
-git clone https://github.com/israe-dev/Vite-et-gourmand.git
+git clone https://github.com/israe-dev/Vite-et-gourmand.git vite-et-gourmand
 cd vite-et-gourmand
 composer install
 ```
@@ -125,7 +125,7 @@ Sur un site en ligne, ces mots de passe doivent être changés : ils sont public
 
 | Message | Solution |
 |---|---|
-| `Access denied for user 'vg_app'` | `DB_PASSWORD` doit être le mot de passe choisi à l'étape 3. Avec deux XAMPP, vérifiez aussi lequel est démarré. |
+| `Access denied for user 'vg_app'` | `DB_PASSWORD` doit être le mot de passe choisi à l'étape 3. |
 | `CREATE command denied to user 'vg_app'` | Vous avez lancé `php artisan migrate`. Importez plutôt les scripts SQL. |
 | `ext-mongodb` manquante | Activez l'extension pour le PHP du terminal. |
 | `bad auth : authentication failed` | Utilisateur ou mot de passe MongoDB incorrect dans `MONGODB_URI`. |

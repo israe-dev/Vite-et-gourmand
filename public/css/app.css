@@ -1,0 +1,182 @@
+/* Vite & Gourmand - styles du site, chargés après Bootstrap. */
+
+/* Polices locales : aucune requête vers un site extérieur. */
+@font-face {
+    font-family: "Montserrat";
+    src: url("../fonts/montserrat-latin.woff2") format("woff2");
+    font-weight: 400 700;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Playfair Display";
+    src: url("../fonts/playfair-display-latin.woff2") format("woff2");
+    font-weight: 600 700;
+    font-display: swap;
+}
+
+/* Charte graphique */
+:root {
+    --vg-fond: #FFFDF8;
+    --vg-carte: #F8F1E7;
+    --vg-sauge: #798E7B;
+    --vg-brun: #2B1E16;
+    --vg-bouton: #BF4F2B;
+    --vg-bouton-survol: #A34122;
+    --vg-titres: "Playfair Display", Georgia, serif;
+    --vg-texte: "Montserrat", Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--vg-fond);
+    color: var(--vg-brun);
+    font-family: var(--vg-texte);
+}
+
+main {
+    flex: 1;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--vg-titres);
+    font-weight: 700;
+}
+
+/* Clavier : l'élément actif est toujours visible (Bootstrap retire le contour des .btn). */
+a:focus-visible,
+.btn.bouton-principal:focus-visible {
+    outline: 3px solid var(--vg-brun);
+    outline-offset: 3px;
+}
+
+main:focus,
+section:focus {
+    outline: none;
+}
+
+/* Visible seulement quand on y arrive avec la touche Tab. */
+.lien-evitement {
+    position: absolute;
+    top: -5rem;
+    left: 1rem;
+    z-index: 10;
+    padding: 0.75rem 1rem;
+    background-color: var(--vg-brun);
+    color: var(--vg-fond);
+}
+
+.lien-evitement:focus {
+    top: 1rem;
+}
+
+/* En-tête */
+.entete {
+    background-color: var(--vg-fond);
+    border-bottom: 1px solid var(--vg-sauge);
+}
+
+.entete-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.marque {
+    color: var(--vg-brun);
+    font-family: var(--vg-titres);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.menu-principal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin: 0;
+}
+
+.menu-principal a {
+    display: inline-block;
+    padding: 0.625rem 0;
+    color: var(--vg-brun);
+    text-decoration: none;
+}
+
+.menu-principal a:hover,
+.menu-principal a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4rem;
+}
+
+/* Bandeau d'accueil */
+.bandeau {
+    padding: 4rem 0;
+    background-color: var(--vg-sauge);
+    color: var(--vg-brun);
+}
+
+.bandeau h1 {
+    font-size: clamp(2.25rem, 6vw, 3.75rem);
+}
+
+.bandeau-texte {
+    max-width: 36rem;
+    margin-bottom: 2rem;
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.bouton-principal,
+.bouton-principal:hover,
+.bouton-principal:active,
+.bouton-principal:focus-visible {
+    padding: 0.75rem 1.5rem;
+    border-color: transparent;
+    background-color: var(--vg-bouton);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.bouton-principal:hover,
+.bouton-principal:active {
+    background-color: var(--vg-bouton-survol);
+}
+
+/* Contenu */
+.section {
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+.section h2 {
+    margin-bottom: 1.5rem;
+}
+
+.carte {
+    height: 100%;
+    padding: 2rem;
+    border-radius: 0.75rem;
+    background-color: var(--vg-carte);
+}
+
+.carte p {
+    margin-bottom: 0;
+}
+
+/* Pied de page */
+.pied {
+    padding: 2rem 0;
+    background-color: var(--vg-brun);
+    color: var(--vg-fond);
+}
