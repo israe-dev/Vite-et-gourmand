@@ -4,6 +4,16 @@ services:
   app:
     build: .
     image: vg-lot2-app
+    # docker compose watch : copie chaque fichier modifié dans le conteneur.
+    # Les exclusions de .dockerignore (.env, vendor) s'appliquent aussi ici.
+    develop:
+      watch:
+        - action: rebuild
+          path: ./composer.lock
+        - action: sync
+          path: .
+          target: /var/www/html
+          initial_sync: true
     ports:
       - "127.0.0.1:8080:80"
     environment:
@@ -27,7 +37,10 @@ services:
       CACHE_STORE: database
       QUEUE_CONNECTION: sync
       FILESYSTEM_DISK: public
-      MAIL_MAILER: log
+      MAIL_MAILER: smtp
+      MAIL_HOST: mailpit
+      MAIL_PORT: "1025"
+      MAIL_FROM_ADDRESS: contact@example.com
       LOG_CHANNEL: stderr
     depends_on:
       db:
@@ -79,6 +92,12 @@ services:
       timeout: 10s
       retries: 10
       start_period: 60s
+
+  # Reçoit les e-mails de l'application sans les envoyer à l'extérieur.
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "127.0.0.1:8025:8025"
 
 volumes:
   db_donnees:
