@@ -1,6 +1,6 @@
 <?php
 
-use App\Models\User;
+use App\Models\Utilisateur;
 
 return [
 
@@ -64,7 +64,7 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', User::class),
+            'model' => Utilisateur::class,
         ],
 
         // 'users' => [
@@ -113,5 +113,8 @@ return [
     */
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
+
+    // Un refus dure toujours 0,5 s, que l'e-mail existe ou non. Un calcul bcrypt prend environ 0,2 s.
+    'timebox_duration' => 500000,
 
 ];
