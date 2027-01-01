@@ -146,3 +146,43 @@ Branche `feat/site-public`, 30 décembre 2026, de 13 h 01 à 13 h 09.
 - **Fichiers** : `ContactController.php`, `ContactRequest.php`, `MessageDeContact.php`, vues `contact/` et `legal/`, `config/atelier.php`.
 - **Preuve** : `ContactTest`, `GabaritTest` ; message fictif reçu dans Mailpit.
 - **Compétences DWWM** : interfaces statiques ; interfaces dynamiques ; composants métier côté serveur.
+
+## Phase 3 : commandes et avis
+
+Branche `feat/commande`, 1er janvier 2027, à partir de 13 h 56.
+
+### Distance de livraison
+
+- **Besoin** : calculer la livraison selon la distance par la route depuis l'atelier.
+- **Essai préalable** : l'IGN donne 9,85 km pour la mairie de Mérignac et 37,05 km pour celle de Libourne. Le jeu de démonstration contient 9,40 et 38,20 km : les valeurs sont plausibles.
+- **Choix** : le serveur appelle l'IGN, avec 5 secondes au maximum par appel. Bordeaux est reconnu par son code de commune `33063`, pas par le code postal. Une distance trouvée est gardée une heure, avec une clé hachée ; une panne n'est jamais gardée.
+- **Difficulté** : pour « 123 Cours de la Marne, 33000 », l'IGN proposait « 123 Cours de l'Argonne », avec un score de 0,675. La bonne adresse est trouvée au code postal 33800, avec un score de 0,985. Corrections : la position de l'atelier est fixée dans la configuration, et un score inférieur à 0,75 est refusé.
+- **Fichiers** : `DistanceService.php`, `TarificationService.php`, `app/Support/Devis.php`, `config/atelier.php`.
+- **Preuve** : `DistanceServiceTest`, `TarificationServiceTest`, dont le jeu d'essai à 161,75 €.
+- **Compétence DWWM** : composants métier côté serveur.
+
+### Passer une commande
+
+- **Besoin** : choisir la date, le lieu et le nombre de personnes, voir le prix, vérifier puis valider.
+- **Choix** : le prix affiché en direct est informatif ; le serveur le recalcule à l'enregistrement. La commande, son suivi et le stock sont écrits dans une seule transaction, avec le menu verrouillé. La copie MongoDB et l'e-mail viennent après : leur panne n'annule pas la commande.
+- **Double clic** : le récapitulatif contient une clé unique. Le second envoi attend le premier, puis retrouve la même commande.
+- **Fichiers** : `CommandeService.php`, `CommandeRepository.php`, `NouvelleCommandeController.php`, `CommandeRequest.php`, `public/js/commande.js`, vues `commandes/`.
+- **Preuve** : `NouvelleCommandeTest` ; deux envois simultanés dans Chrome ont mené tous les deux à la commande 13. Cette commande a les mêmes valeurs à l'écran, dans MySQL et dans MongoDB (menu : 151,20 €). L'e-mail est arrivé dans Mailpit.
+- **Compétences DWWM** : interfaces dynamiques ; composants métier côté serveur ; composants d'accès aux données SQL et NoSQL.
+
+### Suivre, modifier, annuler et donner un avis
+
+- **Besoin** : le client suit ses commandes, les change avant leur acceptation et donne un avis à la fin.
+- **Choix** : une Policy vérifie que la commande appartient au client. Le menu et le prix par personne ne changent pas. La distance est recalculée seulement si l'adresse change. L'annulation remet une unité de stock. Un avis attend la validation de l'équipe.
+- **Fichiers** : `CommandePolicy.php`, `AvisPolicy.php`, `CommandeController.php`, `AvisController.php`.
+- **Preuve** : `SuiviCommandeTest`, `AvisTest` ; modification, annulation et accès refusé essayés dans Chrome.
+- **Compétences DWWM** : interfaces dynamiques ; composants métier côté serveur.
+
+### Copie des statistiques dans MongoDB
+
+- **Besoin** : préparer les statistiques sans données personnelles.
+- **Choix** : MySQL est la référence. `php artisan statistiques:reconstruire` refait la copie sans écrire dans MySQL ; chaque document est remplacé grâce à `commande_id`, donc sans doublon.
+- **Mesure utile** : si le serveur MongoDB ne répond pas, l'attente est de 5 secondes. Le réglage est dans `config/database.php`.
+- **Fichiers** : `StatistiqueService.php`, `StatistiqueRepository.php`, `ReconstruireStatistiques.php`.
+- **Preuve** : `StatistiquesTest` : deux reconstructions donnent 12 documents. Hors commandes annulées, le jeu de démonstration donne 10 commandes et 3 194,40 €.
+- **Compétence DWWM** : composants d'accès aux données SQL et NoSQL.

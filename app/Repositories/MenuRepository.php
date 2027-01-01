@@ -49,6 +49,16 @@ class MenuRepository implements MenuRepositoryInterface
         return Regime::orderBy('libelle')->get();
     }
 
+    public function verrouiller(int $id): Menu
+    {
+        return Menu::lockForUpdate()->findOrFail($id);
+    }
+
+    public function ajouterAuStock(int $id, int $quantite): void
+    {
+        Menu::whereKey($id)->increment('stock_commandes', $quantite);
+    }
+
     // Tout le site public passe par ici : un menu désactivé n'apparaît nulle part.
     private function actifs(): Builder
     {

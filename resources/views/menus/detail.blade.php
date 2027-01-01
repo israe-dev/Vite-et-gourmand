@@ -1,3 +1,4 @@
+@use('App\Enums\RoleUtilisateur')
 @use('App\Enums\TypePlat')
 @use('App\Support\Affichage')
 @extends('layouts.public')
@@ -38,11 +39,13 @@
                     <p>Remise de 10 % sur le menu à partir de {{ $menu->nb_personnes_minimum + 5 }} personnes.</p>
                     @if (! $menu->disponible())
                         <p class="epuise">Épuisé pour le moment</p>
-                    @elseif (auth()->guest())
-                        <a class="btn bouton-principal" href="{{ route('connexion', ['menu' => $menu->id]) }}">Commander</a>
-                        <p class="champ-aide">Vous devez vous connecter. Vous reviendrez ensuite sur ce menu.</p>
+                    @elseif (auth()->user()?->aRole(RoleUtilisateur::Employe, RoleUtilisateur::Administrateur))
+                        <p class="mb-0">Pour commander, utilisez un compte client.</p>
                     @else
-                        <p class="mb-0">La commande en ligne ouvrira bientôt.</p>
+                        <a class="btn bouton-principal" href="{{ route('commande.creer', $menu->id) }}">Commander</a>
+                        @guest
+                            <p class="champ-aide">Vous devrez d'abord vous connecter.</p>
+                        @endguest
                     @endif
                 </section>
             </div>

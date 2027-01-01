@@ -41,6 +41,7 @@ services:
       MAIL_HOST: mailpit
       MAIL_PORT: "1025"
       MAIL_FROM_ADDRESS: contact@example.com
+      ATELIER_EMAIL: "${ATELIER_EMAIL:-contact@example.com}"
       LOG_CHANNEL: stderr
     depends_on:
       db:

@@ -5,7 +5,7 @@
 @section('contenu')
     <article class="container section texte">
         <h1>Politique de confidentialité</h1>
-        <p>Dernière mise à jour : 30 décembre 2026.</p>
+        <p>Dernière mise à jour : 1er janvier 2027.</p>
 
         <h2>1. Responsable des données</h2>
         <p>Vite &amp; Gourmand, {{ config('atelier.adresse') }}, {{ config('atelier.code_postal') }} {{ config('atelier.ville') }}.</p>
@@ -27,6 +27,7 @@
 
         <h2>4. Qui reçoit vos données</h2>
         <p>L'équipe de Vite &amp; Gourmand, et ses prestataires techniques : [À COMPLÉTER : hébergeur et service d'e-mails]. Vos données ne sont pas vendues.</p>
+        <p>Pour calculer le prix de la livraison, <strong>l'adresse de livraison est envoyée à l'IGN</strong>, le service public français de la géographie (data.geopf.fr). Votre nom, votre e-mail et votre téléphone ne lui sont pas transmis. La distance trouvée est gardée une heure, sans l'adresse en clair.</p>
 
         <h2>5. Cookies</h2>
         <p>Le site utilise seulement des cookies nécessaires à la session et à la sécurité des formulaires. Il n'utilise ni publicité ni mesure d'audience.</p>
