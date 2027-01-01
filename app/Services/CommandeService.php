@@ -2,9 +2,12 @@
 
 namespace App\Services;
 
+use App\Enums\ModeContact;
 use App\Enums\StatutCommande;
 use App\Exceptions\CommandeImpossible;
+use App\Mail\CommandeTerminee;
 use App\Mail\ConfirmationCommande;
+use App\Mail\RetourMateriel;
 use App\Models\Commande;
 use App\Models\Menu;
 use App\Models\Utilisateur;
@@ -12,6 +15,7 @@ use App\Repositories\Contrats\CommandeRepositoryInterface;
 use App\Repositories\Contrats\MenuRepositoryInterface;
 use App\Support\Devis;
 use Illuminate\Contracts\Cache\LockTimeoutException;
+use Illuminate\Mail\Mailable;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -21,6 +25,8 @@ use Throwable;
 
 class CommandeService
 {
+    private const JOURS_POUR_RENDRE_LE_MATERIEL = 10;
+
     private const ADRESSE = ['adresse_livraison', 'code_postal_livraison', 'ville_livraison'];
 
     public function __construct(
@@ -29,6 +35,7 @@ class CommandeService
         private TarificationService $tarification,
         private DistanceService $distances,
         private StatistiqueService $statistiques,
+        private JoursOuvresService $joursOuvres,
     ) {}
 
     public function devis(Menu $menu, array $livraison): Devis
@@ -66,7 +73,7 @@ class CommandeService
                 $commande = $this->enregistrer($client, $menuId, $livraison);
                 Cache::put($cle, $commande->id, now()->addDay());
                 $this->statistiques->copier($commande);
-                $this->confirmer($commande);
+                $this->envoyer($commande, new ConfirmationCommande($commande), 'E-mail de confirmation non envoyé');
 
                 return $commande;
             });
@@ -97,6 +104,81 @@ class CommandeService
         });
 
         $this->statistiques->copier($this->commandes->trouver($commande->id));
+    }
+
+    // $nouveau vient du navigateur : il est accepté seulement s'il suit le statut actuel de la base.
+    public function changerStatut(Commande $commande, StatutCommande $nouveau, Utilisateur $auteur): void
+    {
+        DB::transaction(function () use ($commande, $nouveau, $auteur) {
+            $verrouillee = $this->commandes->verrouiller($commande->id);
+
+            if ($verrouillee->statutSuivant() !== $nouveau) {
+                throw new CommandeImpossible("Changement refusé : la commande est au statut « {$verrouillee->statut->libelle()} ».");
+            }
+
+            $this->commandes->changerStatut($verrouillee, $nouveau);
+            $this->commandes->ajouterHistorique($verrouillee, $nouveau, $auteur);
+            $this->mettreAJourLePret($verrouillee, $nouveau);
+        });
+
+        $aJour = $this->commandes->trouver($commande->id);
+        $this->statistiques->copier($aJour);
+        $this->prevenirLeClient($aJour);
+    }
+
+    // Le client a déjà été contacté : le motif et le moyen de contact sont gardés avec la commande.
+    public function annulerParEquipe(Commande $commande, Utilisateur $auteur, string $motif, ModeContact $contact): void
+    {
+        DB::transaction(function () use ($commande, $auteur, $motif, $contact) {
+            $verrouillee = $this->commandes->verrouiller($commande->id);
+
+            if (! $verrouillee->statut->annulable()) {
+                throw new CommandeImpossible("Annulation refusée : la commande est au statut « {$verrouillee->statut->libelle()} ».");
+            }
+
+            $this->commandes->annuler($verrouillee, $auteur, $motif, $contact);
+            $this->commandes->ajouterHistorique($verrouillee, StatutCommande::Annulee, $auteur);
+            $this->menus->ajouterAuStock($verrouillee->menu_id, 1);
+        });
+
+        $this->statistiques->copier($this->commandes->trouver($commande->id));
+    }
+
+    public function enregistrerPret(Commande $commande, string $description): void
+    {
+        DB::transaction(function () use ($commande, $description) {
+            $verrouillee = $this->commandes->verrouiller($commande->id);
+
+            if (! $verrouillee->peutRecevoirUnPret()) {
+                throw new CommandeImpossible('Prêt refusé : la commande a déjà un prêt, ou elle est terminée ou annulée.');
+            }
+
+            $this->commandes->creerPret($verrouillee, $description);
+        });
+    }
+
+    private function mettreAJourLePret(Commande $commande, StatutCommande $nouveau): void
+    {
+        if ($commande->pret === null) {
+            return;
+        }
+
+        if ($nouveau === StatutCommande::AttenteRetourMateriel) {
+            $this->commandes->fixerRetourAttendu($commande, $this->joursOuvres->ajouter(today(), self::JOURS_POUR_RENDRE_LE_MATERIEL));
+        }
+
+        if ($nouveau === StatutCommande::Terminee) {
+            $this->commandes->noterRetour($commande);
+        }
+    }
+
+    private function prevenirLeClient(Commande $commande): void
+    {
+        match ($commande->statut) {
+            StatutCommande::AttenteRetourMateriel => $this->envoyer($commande, new RetourMateriel($commande), 'E-mail de retour du matériel non envoyé'),
+            StatutCommande::Terminee => $this->envoyer($commande, new CommandeTerminee($commande), 'E-mail de commande terminée non envoyé'),
+            default => null,
+        };
     }
 
     private function enregistrer(Utilisateur $client, int $menuId, array $livraison): Commande
@@ -135,12 +217,13 @@ class CommandeService
         return $verrouillee;
     }
 
-    private function confirmer(Commande $commande): void
+    // La commande est déjà enregistrée : une panne d'e-mail est notée, sans donnée personnelle.
+    private function envoyer(Commande $commande, Mailable $message, string $siEchec): void
     {
         try {
-            Mail::to($commande->utilisateur->email)->send(new ConfirmationCommande($commande));
+            Mail::to($commande->utilisateur->email)->send($message);
         } catch (Throwable $erreur) {
-            Log::error('E-mail de confirmation non envoyé', ['commande' => $commande->id, 'erreur' => $erreur::class]);
+            Log::error($siEchec, ['commande' => $commande->id, 'erreur' => $erreur::class]);
         }
     }
 
