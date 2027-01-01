@@ -18,8 +18,13 @@ class ConnexionController extends Controller
 
     private const ATTENTE_EN_SECONDES = 60;
 
-    public function create(): View
+    public function create(Request $request): View
     {
+        // Le bouton Commander envoie seulement un numéro de menu : le retour reste toujours sur notre site.
+        if (is_string($request->query('menu')) && ctype_digit($request->query('menu'))) {
+            redirect()->setIntendedUrl(route('menus.detail', $request->query('menu')));
+        }
+
         return view('comptes.connexion');
     }
 
