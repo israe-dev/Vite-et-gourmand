@@ -2,9 +2,11 @@
 
 <header class="entete">
     <nav class="container entete-nav" aria-label="Navigation principale">
-        <a class="marque" href="{{ route('accueil') }}">Vite &amp; Gourmand</a>
+        <a class="marque" href="{{ route('accueil') }}"><img class="logo" src="{{ asset('images/logo/logo-vite-gourmand.svg') }}" alt="Vite &amp; Gourmand, accueil" width="227" height="32"></a>
         <ul class="menu-principal list-unstyled">
             <li><x-lien-menu route="accueil">Accueil</x-lien-menu></li>
+            <li><x-lien-menu route="menus">Nos menus</x-lien-menu></li>
+            <li><x-lien-menu route="contact">Contact</x-lien-menu></li>
             @guest
                 <li><x-lien-menu route="connexion">Connexion</x-lien-menu></li>
                 <li><x-lien-menu route="inscription">Créer un compte</x-lien-menu></li>

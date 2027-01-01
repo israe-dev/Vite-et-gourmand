@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Repositories\Contrats\MenuRepositoryInterface;
 use App\Repositories\Contrats\UtilisateurRepositoryInterface;
 use App\Repositories\HoraireRepository;
+use App\Repositories\MenuRepository;
 use App\Repositories\UtilisateurRepository;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -17,6 +19,7 @@ class AppServiceProvider extends ServiceProvider
 {
     // Laravel donne la classe de droite à celui qui demande l'interface de gauche.
     public array $bindings = [
+        MenuRepositoryInterface::class => MenuRepository::class,
         UtilisateurRepositoryInterface::class => UtilisateurRepository::class,
     ];
 

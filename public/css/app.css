@@ -23,6 +23,8 @@
     --vg-brun: #2B1E16;
     --vg-bouton: #BF4F2B;
     --vg-bouton-survol: #A34122;
+    --vg-vert: #5B6B38;
+    --vg-vert-survol: #48552C;
     --vg-erreur: #9B1C1C;
     --vg-bordure: #7A6A5E;
     --vg-titres: "Playfair Display", Georgia, serif;
@@ -53,6 +55,9 @@ h3 {
 a:focus-visible,
 button:focus-visible,
 .form-control:focus-visible,
+.form-select:focus-visible,
+.carrousel-piste:focus-visible,
+.btn.bouton-vert:focus-visible,
 .btn.bouton-principal:focus-visible {
     outline: 3px solid var(--vg-brun);
     outline-offset: 3px;
@@ -99,11 +104,17 @@ section:focus {
 }
 
 .marque {
-    color: var(--vg-brun);
-    font-family: var(--vg-titres);
-    font-size: 1.5rem;
-    font-weight: 700;
-    text-decoration: none;
+    display: inline-block;
+    padding: 0.375rem 0;
+}
+
+.logo {
+    width: 14rem;
+    height: auto;
+}
+
+.pied .logo {
+    margin-bottom: 1rem;
 }
 
 .menu-principal {
@@ -133,13 +144,13 @@ section:focus {
 
 /* Bandeau d'accueil */
 .bandeau {
-    padding: 4rem 0;
+    padding: 3rem 0;
     background-color: var(--vg-sauge);
     color: var(--vg-brun);
 }
 
 .bandeau h1 {
-    font-size: clamp(2.25rem, 6vw, 3.75rem);
+    font-size: clamp(2rem, 4vw, 3rem);
 }
 
 .bandeau-texte {
@@ -163,6 +174,236 @@ section:focus {
 .bouton-principal:hover,
 .bouton-principal:active {
     background-color: var(--vg-bouton-survol);
+}
+
+.bouton-vert,
+.bouton-vert:hover,
+.bouton-vert:active,
+.bouton-vert:focus-visible {
+    padding: 0.625rem 1.25rem;
+    border-color: transparent;
+    background-color: var(--vg-vert);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.bouton-vert:hover,
+.bouton-vert:active {
+    background-color: var(--vg-vert-survol);
+}
+
+/* Carrousel : une photo par écran, le navigateur s'arrête sur chacune. */
+.carrousel-piste {
+    display: flex;
+    margin: 0;
+    overflow-x: auto;
+    border-radius: 0.75rem;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+}
+
+.carrousel-piste li {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+}
+
+.carrousel-piste img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.carrousel-commandes:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+/* Les deux boutons et le texte tiennent sur un écran de 320 pixels. */
+.carrousel-commandes .btn {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+}
+
+.carrousel-position {
+    margin: 0;
+    text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .carrousel-piste {
+        scroll-behavior: auto;
+    }
+}
+
+/* Accueil */
+.photo-histoire {
+    display: block;
+    width: 100%;
+    max-width: 26rem;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 0.75rem;
+}
+
+.fond-carte {
+    background-color: var(--vg-carte);
+}
+
+.engagements li {
+    margin-bottom: 0.75rem;
+}
+
+.avis {
+    margin: 0;
+}
+
+.avis blockquote {
+    margin: 0.75rem 0;
+    overflow-wrap: anywhere;
+}
+
+.avis-note {
+    font-weight: 600;
+}
+
+/* Menus */
+.carte-menu {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--vg-sauge);
+    border-radius: 0.75rem;
+    background-color: var(--vg-fond);
+}
+
+.carte-menu img,
+.galerie img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+.carte-menu-texte {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.5rem;
+}
+
+.carte-menu-titre {
+    font-size: 1.375rem;
+}
+
+.carte-menu-prix {
+    margin-top: auto;
+}
+
+.etiquettes span {
+    display: inline-block;
+    margin: 0 0.25rem 0.25rem 0;
+    padding: 0.25rem 0.625rem;
+    border: 1px solid var(--vg-sauge);
+    border-radius: 1rem;
+    font-size: 0.875rem;
+}
+
+.epuise {
+    font-weight: 700;
+}
+
+.carte.filtres {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    align-items: end;
+    gap: 0 1.5rem;
+    height: auto;
+}
+
+.filtres-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.annonce {
+    margin: 1.5rem 0;
+    font-weight: 600;
+}
+
+/* Fiche d'un menu */
+.galerie {
+    display: grid;
+    gap: 1rem;
+}
+
+.galerie img {
+    border-radius: 0.75rem;
+}
+
+.conditions {
+    padding: 1.5rem;
+    border: 2px solid var(--vg-bouton);
+    border-radius: 0.75rem;
+}
+
+/* Deux classes : ces règles doivent l'emporter sur .carte. */
+.carte.carte-commande {
+    height: auto;
+    margin-top: 1.5rem;
+}
+
+.carte.carte-commande > p {
+    margin-bottom: 1rem;
+}
+
+.faits div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.375rem 0;
+}
+
+.faits dt {
+    font-weight: 400;
+}
+
+.faits dd {
+    margin: 0;
+    font-weight: 600;
+    text-align: right;
+}
+
+.plats li + li {
+    margin-top: 1.25rem;
+}
+
+.plats .allergenes {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+/* Pages légales */
+.texte {
+    max-width: 50rem;
+}
+
+.texte h2 {
+    margin: 2rem 0 1rem;
+    font-size: 1.5rem;
+}
+
+.texte .conditions h2 {
+    margin-top: 0;
 }
 
 /* Contenu */
@@ -224,12 +465,14 @@ main a:not(.btn) {
 }
 
 .form-control,
+.form-select,
 .form-control.is-invalid {
     min-height: 2.75rem;
     border-color: var(--vg-bordure);
 }
 
-.form-control.is-invalid {
+.form-control.is-invalid,
+.form-select.is-invalid {
     border-color: var(--vg-erreur);
 }
 
@@ -244,7 +487,12 @@ main a:not(.btn) {
     font-weight: 600;
 }
 
-.formulaire .formulaire-suite {
+.formulaire .carte > p {
+    margin-bottom: 1.25rem;
+}
+
+.formulaire-suite,
+.carte .formulaire-suite {
     margin-top: 1.5rem;
 }
 
@@ -277,4 +525,12 @@ main a:not(.btn) {
 
 .horaires dd {
     margin: 0;
+}
+
+.pied a {
+    color: var(--vg-fond);
+}
+
+.pied-liens li {
+    margin-bottom: 0.5rem;
 }

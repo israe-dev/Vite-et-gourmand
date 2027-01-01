@@ -1,12 +1,24 @@
 <?php
 
+use App\Http\Controllers\AccueilController;
 use App\Http\Controllers\Compte\ConnexionController;
 use App\Http\Controllers\Compte\InscriptionController;
 use App\Http\Controllers\Compte\MotDePasseController;
 use App\Http\Controllers\Compte\ProfilController;
+use App\Http\Controllers\ContactController;
+use App\Http\Controllers\MenuController;
 use Illuminate\Support\Facades\Route;
 
-Route::view('/', 'accueil')->name('accueil');
+// Site public
+Route::get('/', AccueilController::class)->name('accueil');
+Route::get('/menus', [MenuController::class, 'index'])->name('menus');
+Route::get('/menus/filtrer', [MenuController::class, 'filtrer'])->name('menus.filtrer');
+Route::get('/menus/{id}', [MenuController::class, 'show'])->where('id', '[0-9]{1,9}')->name('menus.detail');
+Route::get('/contact', [ContactController::class, 'create'])->name('contact');
+Route::post('/contact', [ContactController::class, 'store'])->middleware('throttle:formulaire')->name('contact.envoyer');
+Route::view('/mentions-legales', 'legal.mentions')->name('mentions');
+Route::view('/cgv', 'legal.cgv')->name('cgv');
+Route::view('/confidentialite', 'legal.confidentialite')->name('confidentialite');
 
 // Visiteurs non connectés
 Route::middleware('guest')->group(function () {
