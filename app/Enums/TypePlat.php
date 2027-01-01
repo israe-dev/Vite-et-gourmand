@@ -9,6 +9,15 @@ enum TypePlat: string
     case Plat = 'plat';
     case Dessert = 'dessert';
 
+    public function libelle(): string
+    {
+        return match ($this) {
+            self::Entree => 'Entrée',
+            self::Plat => 'Plat',
+            self::Dessert => 'Dessert',
+        };
+    }
+
     public function titre(): string
     {
         return match ($this) {

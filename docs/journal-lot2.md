@@ -186,3 +186,60 @@ Branche `feat/commande`, 1er janvier 2027, à partir de 13 h 56.
 - **Fichiers** : `StatistiqueService.php`, `StatistiqueRepository.php`, `ReconstruireStatistiques.php`.
 - **Preuve** : `StatistiquesTest` : deux reconstructions donnent 12 documents. Hors commandes annulées, le jeu de démonstration donne 10 commandes et 3 194,40 €.
 - **Compétence DWWM** : composants d'accès aux données SQL et NoSQL.
+
+## Phase 4 : espaces employé et administrateur
+
+Branche `feat/gestion`, 1er janvier 2027.
+
+### Suivre les commandes des clients
+
+- **Besoin** : l'équipe filtre les commandes, les fait avancer et peut les annuler.
+- **Choix** : chaque statut a une seule étape suivante, écrite dans `StatutCommande`. Le navigateur propose l'étape ; le serveur la compare au statut réel, sous verrou et dans une transaction. Un double clic ne saute donc pas d'étape. La copie MongoDB et l'e-mail viennent après : leur panne n'annule pas le changement.
+- **Limite choisie** : l'employé change le statut ou annule, mais ne modifie pas le contenu d'une commande. La base prévoit un motif et un moyen de contact pour l'annulation seulement.
+- **Fichiers** : `CommandeService.php`, `StatutCommande.php`, `Employe/CommandeController.php`, vues `equipe/commandes/`.
+- **Preuve** : `StatutsTest` essaie les 64 passages possibles d'un statut à un autre, sans matériel prêté. Règle retirée dans un conteneur jetable : 59 tests échouent.
+- **Compétences DWWM** : interfaces dynamiques ; composants métier côté serveur ; composants d'accès aux données SQL et NoSQL.
+
+### Matériel prêté
+
+- **Besoin** : suivre un prêt et donner une date limite de 10 jours ouvrés.
+- **Choix** : le calcul des jours ouvrés est un service séparé, sans base de données. Pâques est calculé par une formule, car `easter_date()` n'existe pas dans l'image. La date du prêt est le jour de son enregistrement.
+- **Fichiers** : `JoursOuvresService.php`, `PretMateriel.php`, `RetourMateriel.php`.
+- **Preuve** : `JoursOuvresServiceTest` retrouve les deux dates limites des données de départ, dont le 5 janvier 2027 après Noël et le jour de l'an ; `PretMaterielTest`.
+- **Compétence DWWM** : composants métier côté serveur.
+
+### Avis, menus, plats et horaires
+
+- **Besoin** : modérer les avis et tenir la carte à jour.
+- **Choix** : un menu déjà commandé ou un plat utilisé est désactivé, pas supprimé. Si un client commande pendant qu'un employé modifie un menu, le stock n'est pas écrasé. Les horaires des 7 jours sont écrits par une seule requête.
+- **Service ajouté** : `CatalogueService`. Un menu et ses plats sont dans deux tables : il faut une transaction, et elles restent dans les services.
+- **Fichiers** : `CatalogueService.php`, `PlatRepository.php`, `MenuRepository.php`, `HoraireRepository.php`, `AvisRepository.php`, vues `equipe/`.
+- **Preuve** : `CatalogueTest`, `HorairesTest`, `ModerationAvisTest`.
+- **Compétences DWWM** : interfaces dynamiques ; composants d'accès aux données SQL et NoSQL ; composants métier côté serveur.
+
+### Photos des menus
+
+- **Besoin** : ajouter une photo sans accepter un fichier dangereux, et la garder quand le conteneur est recréé.
+- **Choix** : le type est lu dans le contenu, le nom est inventé par le serveur, le texte alternatif est obligatoire. Les fichiers sont dans le volume Docker `photos`. Les 9 photos de départ ne sont jamais effacées.
+- **Difficulté** : sans la règle sur le type de fichier, les tests passaient encore, car une autre règle arrêtait les faux fichiers. Correction : un test envoie une vraie image GIF renommée en `.jpg`.
+- **Fichiers** : `PhotoRequest.php`, `PhotoController.php`, `Dockerfile`, `compose.yaml`, `.dockerignore`.
+- **Preuve** : `PhotosTest` ; fichier écrit par `www-data` dans le volume, puis servi par Apache.
+- **Compétences DWWM** : installer et configurer son environnement ; composants métier côté serveur.
+
+### Comptes employés
+
+- **Besoin** : l'administrateur crée, désactive et réactive un employé.
+- **Choix** : le rôle est fixé dans le repository, pas par le formulaire. L'e-mail ne reçoit jamais le mot de passe. Seul un compte employé peut être désactivé.
+- **Fichiers** : `Admin/EmployeController.php`, `UtilisateurRepository.php`, `CompteEmploye.php`.
+- **Preuve** : `EmployesTest` ; `AccesEquipeTest` essaie toutes les routes privées avec les quatre profils.
+- **Compétence DWWM** : composants métier côté serveur.
+
+### Statistiques
+
+- **Besoin** : comparer les menus et filtrer le chiffre d'affaires par menu et par période.
+- **Choix** : lecture dans MongoDB seulement, groupée par numéro de menu. Les jours choisis sont ceux de Paris. Deux graphiques séparés, car un nombre et des euros n'ont pas la même échelle. Le graphique lit le tableau de la page : les chiffres sont les mêmes et aucun script n'est écrit dans la vue.
+- **Bibliothèque** : Chart.js 4.6.4, licence MIT, fichier local `public/vendor/chartjs`. L'archive téléchargée a la même empreinte que celle publiée par npm.
+- **Difficulté** : sur téléphone, les titres longs étaient coupés et le tableau débordait de 17 pixels à 320 pixels. Correction : titres sur plusieurs lignes et marges réduites.
+- **Fichiers** : `StatistiqueRepository.php`, `StatistiqueService.php`, `public/js/statistiques.js`, vues `administration/`.
+- **Preuve** : `PageStatistiquesTest` ; 10 commandes et 3 194,40 € affichés dans Chrome ; filtre sans rechargement.
+- **Compétences DWWM** : interfaces dynamiques ; composants d'accès aux données SQL et NoSQL.

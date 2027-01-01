@@ -38,6 +38,12 @@ class Utilisateur extends Authenticatable
         return $this->belongsTo(Role::class);
     }
 
+    // Un employé créé par l'administrateur n'a pas encore de nom : on montre son e-mail.
+    public function nomAffiche(): string
+    {
+        return trim("{$this->prenom} {$this->nom}") ?: $this->email;
+    }
+
     public function aRole(RoleUtilisateur ...$roles): bool
     {
         return in_array($this->role->code, $roles, true);

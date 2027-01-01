@@ -447,6 +447,179 @@ section:focus {
     outline-offset: 3px;
 }
 
+/* Espace de l'équipe */
+.section-equipe {
+    padding-top: 1.5rem;
+    padding-bottom: 4rem;
+}
+
+.section-equipe h1 {
+    margin-bottom: 1rem;
+}
+
+.menu-equipe {
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--vg-sauge);
+}
+
+.menu-equipe ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin: 0;
+}
+
+.menu-equipe a {
+    display: inline-block;
+    padding: 0.75rem 0;
+    text-decoration: none;
+}
+
+.menu-equipe a:hover,
+.menu-equipe a[aria-current] {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4rem;
+}
+
+.menu-equipe a[aria-current] {
+    font-weight: 700;
+}
+
+/* Liste : une ligne de trois colonnes sur grand écran, l'une sous l'autre sur téléphone. */
+.lignes > li {
+    display: grid;
+    gap: 0.75rem 2rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--vg-sauge);
+}
+
+.lignes p,
+.lignes h2,
+.lignes blockquote {
+    margin-bottom: 0.25rem;
+}
+
+.lignes .actions {
+    margin-top: 0;
+}
+
+@media (min-width: 62rem) {
+    .lignes > li {
+        grid-template-columns: 5fr 4fr 4fr;
+    }
+}
+
+.coupure {
+    overflow-wrap: anywhere;
+}
+
+.actions .annulation {
+    margin-top: 0;
+}
+
+.confirmation {
+    max-width: 44rem;
+    margin-top: 0.5rem;
+    padding: 1.25rem;
+    border: 2px solid var(--vg-bouton);
+    border-radius: 0.75rem;
+}
+
+.confirmation p {
+    margin-bottom: 1rem;
+}
+
+.faits-etroits {
+    max-width: 44rem;
+}
+
+.photo-equipe img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+    aspect-ratio: 3 / 2;
+    border-radius: 0.75rem;
+    object-fit: cover;
+}
+
+.cases legend {
+    font-size: 1.125rem;
+}
+
+.cases-liste {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 0.375rem 1.5rem;
+}
+
+.form-check-input {
+    border-color: var(--vg-bordure);
+}
+
+.form-check-input:checked {
+    border-color: var(--vg-vert);
+    background-color: var(--vg-vert);
+}
+
+.form-check-input:focus-visible {
+    outline: 3px solid var(--vg-brun);
+    outline-offset: 3px;
+}
+
+.jour + .jour {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--vg-sauge);
+}
+
+.pagination-equipe {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+}
+
+/* Chart.js prend la taille de ce bloc. */
+.graphique {
+    position: relative;
+    height: 20rem;
+}
+
+.tableau {
+    margin-top: 2rem;
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--vg-brun);
+}
+
+.tableau caption {
+    color: var(--vg-brun);
+    caption-side: top;
+    font-weight: 600;
+}
+
+.tableau td,
+.tableau th:not(:first-child) {
+    text-align: right;
+}
+
+/* Trois colonnes lisibles sur un écran de 320 pixels. */
+@media (max-width: 24rem) {
+    .tableau {
+        font-size: 0.875rem;
+    }
+
+    .tableau th,
+    .tableau td {
+        padding-right: 0.25rem;
+        padding-left: 0.25rem;
+    }
+}
+
+.tableau tfoot {
+    font-weight: 700;
+}
+
 /* Pages légales */
 .texte {
     max-width: 50rem;

@@ -26,5 +26,8 @@ COPY composer.json composer.lock ./
 RUN composer install --no-interaction --no-scripts --no-autoloader
 
 COPY . .
+# public/storage est ignoré par Git : le lien vers les photos ajoutées est créé ici.
 RUN composer dump-autoload --optimize \
+    && mkdir -p storage/app/public \
+    && ln -s ../storage/app/public public/storage \
     && chown -R www-data:www-data storage bootstrap/cache
