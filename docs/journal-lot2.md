@@ -243,3 +243,21 @@ Branche `feat/gestion`, 1er janvier 2027.
 - **Fichiers** : `StatistiqueRepository.php`, `StatistiqueService.php`, `public/js/statistiques.js`, vues `administration/`.
 - **Preuve** : `PageStatistiquesTest` ; 10 commandes et 3 194,40 € affichés dans Chrome ; filtre sans rechargement.
 - **Compétences DWWM** : interfaces dynamiques ; composants d'accès aux données SQL et NoSQL.
+
+## Design des espaces de l'équipe, étape 1
+
+Branche `feat/design-equipe`, 1er janvier 2027.
+
+### Nouveau cadre et page d'accueil
+
+- **Besoin** : séparer les espaces de l'équipe du site public, avec un menu toujours visible sur ordinateur et un accueil qui mène au travail à faire.
+- **Choix** : le layout de l'équipe devient une page complète, sans le pied de page public. Chaque bloc du menu est écrit une seule fois : le CSS le place à gauche sur ordinateur, et sous un bouton « Menu » en dessous de 62rem. Toutes les règles commencent par `.equipe`, pour ne pas toucher le site public. Le groupe « Administration » n'est pas envoyé à un employé ; les routes gardent leur propre contrôle.
+- **Accueil** : six accès, dans l'ordre du parcours d'une commande. Ils utilisent le filtre qui existait déjà : aucune requête ajoutée.
+- **Dashboard** : l'administrateur trouve les statistiques sous le nom « Dashboard », juste après l'accueil dans le menu et en premier dans « Gérer le site ». La route et l'adresse n'ont pas changé. Un employé ne reçoit ni ce mot ni ce lien.
+- **Compte** : sur ordinateur, « Voir le site », « Mon profil » et « Déconnexion » sont des boutons à contour. « Déconnexion » a une autre couleur et reste un formulaire `POST`.
+- **Accessibilité** : la page active a un fond, un texte en gras et une barre, pas seulement une couleur. Échap ferme le menu et remet le focus sur le bouton. Sans JavaScript, le menu reste ouvert.
+- **Difficulté** : sur téléphone, le menu ouvert s'affichait un instant avant d'être fermé par le script, et la page sautait (décalage mesuré dans Chrome : 0,88). Correction : `blocking="render"` sur ce script, qui est exécuté avant le premier affichage. Décalage de l'accueil après correction : 0,015. Un navigateur qui ne connaît pas cet attribut l'ignore : le saut peut y rester.
+- **Autre correction** : entre 992 et 1200 pixels, le menu latéral réduit la place du contenu. L'e-mail d'un employé était coupé et les photos étaient trop étroites. Les colonnes sont ajustées dans `equipe.css`.
+- **Fichiers** : `layouts/equipe.blade.php`, `espace-employe/accueil.blade.php`, `administration/statistiques.blade.php`, `components/badge-statut.blade.php`, `public/css/equipe.css`, `public/js/equipe.js`.
+- **Preuve** : `GabaritEquipeTest`, 11 tests ajoutés ; 353 tests réussis, contre 342 avant. Dans Chrome, toutes les pages de l'équipe à huit largeurs, de 1440 à 320 pixels : aucun débordement horizontal, aucune erreur dans la console.
+- **Compétences DWWM** : maquetter des interfaces utilisateur ; interfaces statiques et adaptables ; interfaces dynamiques.
