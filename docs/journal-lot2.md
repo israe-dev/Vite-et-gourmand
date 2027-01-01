@@ -115,3 +115,34 @@ Branche `feat/comptes`, 30 décembre 2026, de 01 h 31 à 01 h 47.
 - **Fichiers** : `layouts/public.blade.php`, `layouts/erreur.blade.php`, `HoraireRepository.php`, `EnTetesSecurite.php`, `config/atelier.php`.
 - **Preuve** : `GabaritTest`, `SecuriteTest` ; pages ouvertes à 320, 375 et 1440 pixels sans défilement horizontal.
 - **Compétences DWWM** : interfaces statiques ; interfaces dynamiques ; composants d'accès aux données SQL et NoSQL.
+
+## Phase 2 : site public
+
+Branche `feat/site-public`, 30 décembre 2026, de 13 h 01 à 13 h 09.
+
+### Accueil
+
+- **Besoin** : présenter l'entreprise, son équipe et les avis validés.
+- **Choix** : textes repris de l'ancien site ; menus et avis lus dans la base. Les faux avis de l'ancien site sont écartés. Seul le prénom du client est publié. Le carrousel est un fichier JavaScript du projet, sans dépendance et sans défilement automatique ; sans JavaScript, les photos défilent au doigt ou au clavier.
+- **Fichiers** : `AccueilController.php`, `AvisRepository.php`, `accueil.blade.php`, `public/js/carrousel.js`.
+- **Preuve** : `AccueilTest`, dont une balise `<script>` affichée comme du texte ; boutons et flèches du carrousel essayés dans Chrome.
+- **Compétences DWWM** : interfaces statiques ; interfaces dynamiques ; composants d'accès aux données SQL et NoSQL.
+
+### Menus et filtres
+
+- **Besoin** : filtrer les menus sans recharger la page et voir le détail d'un menu.
+- **Choix** : 5 filtres envoyés avec `fetch` ; le serveur renvoie un fragment HTML. Le même formulaire marche sans JavaScript. Le fragment a sa propre adresse, pour que le bouton Retour du navigateur ne l'affiche jamais à la place de la page. Le nombre de résultats est annoncé par une zone `aria-live`.
+- **Retour après connexion** : le bouton Commander transmet seulement le numéro du menu, jamais une adresse. Un visiteur ne peut donc pas être envoyé vers un autre site.
+- **Fichiers** : `MenuRepository.php`, `FiltresMenuRequest.php`, `MenuController.php`, `public/js/filtres.js`, vues `menus/`.
+- **Difficulté 1** : 12 pixels de défilement horizontal sur téléphone. Cause : l'espacement `g-5` de Bootstrap est plus large que la marge du conteneur. Correction : espacement réservé aux grands écrans.
+- **Difficulté 2** : la carte du prix débordait sur la composition du menu. Cause : la règle `.carte`, écrite plus bas dans le CSS, l'emportait. Correction : sélecteur plus précis.
+- **Preuve** : `MenusTest`, chaque filtre seul puis combinés ; captures `menus`, `menus-filtres` et `menu-detail`.
+- **Compétences DWWM** : interfaces dynamiques ; composants d'accès aux données SQL et NoSQL.
+
+### Contact et pages légales
+
+- **Besoin** : écrire à l'entreprise ; lire les mentions légales, les CGV et la politique de confidentialité.
+- **Choix** : le message part par e-mail et n'est pas enregistré en base. Si l'envoi échoue, la saisie est conservée et le journal ne contient aucune donnée du visiteur. Les informations légales inconnues sont écrites `[À COMPLÉTER]`.
+- **Fichiers** : `ContactController.php`, `ContactRequest.php`, `MessageDeContact.php`, vues `contact/` et `legal/`, `config/atelier.php`.
+- **Preuve** : `ContactTest`, `GabaritTest` ; message fictif reçu dans Mailpit.
+- **Compétences DWWM** : interfaces statiques ; interfaces dynamiques ; composants métier côté serveur.
