@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\AccueilController;
+use App\Http\Controllers\Client\AvisController;
+use App\Http\Controllers\Client\CommandeController;
+use App\Http\Controllers\Client\NouvelleCommandeController;
 use App\Http\Controllers\Compte\ConnexionController;
 use App\Http\Controllers\Compte\InscriptionController;
 use App\Http\Controllers\Compte\MotDePasseController;
@@ -40,6 +43,31 @@ Route::middleware('auth')->group(function () {
     Route::post('/deconnexion', [ConnexionController::class, 'destroy'])->name('deconnexion');
     Route::get('/mon-profil', [ProfilController::class, 'edit'])->name('profil');
     Route::put('/mon-profil', [ProfilController::class, 'update'])->middleware('throttle:formulaire')->name('profil.modifier');
+});
+
+// Clients
+Route::middleware(['auth', 'role:utilisateur'])->group(function () {
+    Route::prefix('commander/{id}')->where(['id' => '[0-9]{1,9}'])->name('commande.')->controller(NouvelleCommandeController::class)->group(function () {
+        Route::get('/', 'create')->name('creer');
+        Route::post('/prix', 'prix')->middleware('throttle:distance')->name('prix');
+        Route::post('/recapitulatif', 'recapituler')->middleware('throttle:formulaire')->name('recapituler');
+        Route::post('/', 'store')->middleware('throttle:formulaire')->name('enregistrer');
+    });
+
+    Route::get('/mes-commandes', [CommandeController::class, 'index'])->name('commandes.liste');
+
+    // can : appelle CommandePolicy. Un client ne voit que ses propres commandes.
+    Route::prefix('mes-commandes/{commande}')->where(['commande' => '[0-9]{1,9}'])->name('commandes.')->middleware('can:view,commande')->group(function () {
+        Route::get('/', [CommandeController::class, 'show'])->name('detail');
+        Route::post('/avis', [AvisController::class, 'store'])->middleware('throttle:formulaire')->name('avis');
+
+        Route::middleware('can:update,commande')->group(function () {
+            Route::get('/modifier', [CommandeController::class, 'edit'])->name('modifier');
+            Route::put('/', [CommandeController::class, 'update'])->middleware('throttle:formulaire')->name('enregistrer');
+            Route::post('/prix', [CommandeController::class, 'prix'])->middleware('throttle:distance')->name('prix');
+            Route::post('/annulation', [CommandeController::class, 'annuler'])->middleware('throttle:formulaire')->name('annuler');
+        });
+    });
 });
 
 // Employés et administrateur

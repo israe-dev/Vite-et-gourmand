@@ -392,6 +392,61 @@ section:focus {
     font-weight: 600;
 }
 
+/* Commandes */
+.faits .total {
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--vg-bordure);
+    font-size: 1.125rem;
+}
+
+.prix-direct {
+    margin-bottom: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--vg-sauge);
+    border-radius: 0.75rem;
+    background-color: var(--vg-fond);
+}
+
+.carte p + p,
+.carte p + .btn,
+.carte p + .faits,
+.carte .faits + form,
+.carte .faits + p {
+    margin-top: 1rem;
+}
+
+.suivi li {
+    margin-bottom: 0.75rem;
+}
+
+.suite {
+    margin-top: 2.5rem;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 1rem;
+}
+
+.annulation {
+    margin-top: 1rem;
+}
+
+.annulation summary {
+    display: inline-block;
+    padding: 0.625rem 0;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.annulation summary:focus-visible {
+    outline: 3px solid var(--vg-brun);
+    outline-offset: 3px;
+}
+
 /* Pages légales */
 .texte {
     max-width: 50rem;
