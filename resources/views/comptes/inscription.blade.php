@@ -13,6 +13,7 @@
             <x-champ nom="email" libelle="E-mail" type="email" maxlength="191" autocomplete="email" />
             <x-champ nom="password" libelle="Mot de passe" type="password" autocomplete="new-password" aide="10 caractères minimum, avec une majuscule, une minuscule, un chiffre et un caractère spécial." />
             <x-champ nom="password_confirmation" libelle="Confirmer le mot de passe" type="password" autocomplete="new-password" />
+            <p>Vos données servent à gérer votre compte et vos commandes. <a href="{{ route('confidentialite') }}">Lire la politique de confidentialité</a></p>
             <button class="btn bouton-principal" type="submit">Créer mon compte</button>
         </form>
 
