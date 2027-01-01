@@ -43,6 +43,9 @@ services:
       MAIL_FROM_ADDRESS: contact@example.com
       ATELIER_EMAIL: "${ATELIER_EMAIL:-contact@example.com}"
       LOG_CHANNEL: stderr
+    # Photos ajoutées par l'équipe : gardées quand le conteneur est recréé.
+    volumes:
+      - photos:/var/www/html/storage/app/public
     depends_on:
       db:
         condition: service_healthy
@@ -104,3 +107,4 @@ volumes:
   db_donnees:
   mongo_donnees:
   mongo_config:
+  photos:
