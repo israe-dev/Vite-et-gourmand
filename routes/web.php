@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AccueilController;
+use App\Http\Controllers\Admin\EmployeController;
+use App\Http\Controllers\Admin\StatistiqueController;
 use App\Http\Controllers\Client\AvisController;
 use App\Http\Controllers\Client\CommandeController;
 use App\Http\Controllers\Client\NouvelleCommandeController;
@@ -9,6 +11,7 @@ use App\Http\Controllers\Compte\InscriptionController;
 use App\Http\Controllers\Compte\MotDePasseController;
 use App\Http\Controllers\Compte\ProfilController;
 use App\Http\Controllers\ContactController;
+use App\Http\Controllers\Employe;
 use App\Http\Controllers\MenuController;
 use Illuminate\Support\Facades\Route;
 
@@ -73,4 +76,52 @@ Route::middleware(['auth', 'role:utilisateur'])->group(function () {
 // Employés et administrateur
 Route::middleware(['auth', 'role:employe,administrateur'])->prefix('espace-employe')->name('employe.')->group(function () {
     Route::view('/', 'espace-employe.accueil')->name('accueil');
+
+    Route::get('/commandes', [Employe\CommandeController::class, 'index'])->name('commandes');
+    Route::get('/commandes/{commande}', [Employe\CommandeController::class, 'show'])->name('commandes.detail');
+    Route::get('/avis', [Employe\AvisController::class, 'index'])->name('avis');
+    Route::get('/menus', [Employe\MenuController::class, 'index'])->name('menus');
+    Route::get('/menus/creer', [Employe\MenuController::class, 'create'])->name('menus.creer');
+    Route::get('/menus/{id}/modifier', [Employe\MenuController::class, 'edit'])->name('menus.modifier');
+    Route::get('/menus/{id}/photos', [Employe\PhotoController::class, 'index'])->name('menus.photos');
+    Route::get('/menus/{id}/photos/{photo}/modifier', [Employe\PhotoController::class, 'edit'])->name('menus.photos.modifier');
+    Route::get('/plats', [Employe\PlatController::class, 'index'])->name('plats');
+    Route::get('/plats/creer', [Employe\PlatController::class, 'create'])->name('plats.creer');
+    Route::get('/plats/{id}/modifier', [Employe\PlatController::class, 'edit'])->name('plats.modifier');
+    Route::get('/horaires', [Employe\HoraireController::class, 'edit'])->name('horaires');
+
+    Route::middleware('throttle:equipe')->group(function () {
+        Route::post('/commandes/{commande}/statut', [Employe\CommandeController::class, 'changerStatut'])->name('commandes.statut');
+        Route::post('/commandes/{commande}/annulation', [Employe\CommandeController::class, 'annuler'])->name('commandes.annuler');
+        Route::post('/commandes/{commande}/pret', [Employe\CommandeController::class, 'enregistrerPret'])->name('commandes.pret');
+        Route::post('/avis/{id}/validation', [Employe\AvisController::class, 'valider'])->name('avis.valider');
+        Route::post('/avis/{id}/refus', [Employe\AvisController::class, 'refuser'])->name('avis.refuser');
+        Route::post('/menus', [Employe\MenuController::class, 'store'])->name('menus.ajouter');
+        Route::put('/menus/{id}', [Employe\MenuController::class, 'update'])->name('menus.enregistrer');
+        Route::delete('/menus/{id}', [Employe\MenuController::class, 'destroy'])->name('menus.supprimer');
+        Route::post('/menus/{id}/reactivation', [Employe\MenuController::class, 'reactiver'])->name('menus.reactiver');
+        Route::post('/menus/{id}/photos', [Employe\PhotoController::class, 'store'])->name('menus.photos.ajouter');
+        Route::put('/menus/{id}/photos/{photo}', [Employe\PhotoController::class, 'update'])->name('menus.photos.enregistrer');
+        Route::delete('/menus/{id}/photos/{photo}', [Employe\PhotoController::class, 'destroy'])->name('menus.photos.supprimer');
+        Route::post('/menus/{id}/photos/{photo}/avancer', [Employe\PhotoController::class, 'avancer'])->name('menus.photos.avancer');
+        Route::post('/plats', [Employe\PlatController::class, 'store'])->name('plats.ajouter');
+        Route::put('/plats/{id}', [Employe\PlatController::class, 'update'])->name('plats.enregistrer');
+        Route::delete('/plats/{id}', [Employe\PlatController::class, 'destroy'])->name('plats.supprimer');
+        Route::post('/plats/{id}/reactivation', [Employe\PlatController::class, 'reactiver'])->name('plats.reactiver');
+        Route::put('/horaires', [Employe\HoraireController::class, 'update'])->name('horaires.enregistrer');
+    });
+});
+
+// Administrateur seulement
+Route::middleware(['auth', 'role:administrateur'])->prefix('espace-admin')->name('admin.')->group(function () {
+    Route::get('/employes', [EmployeController::class, 'index'])->name('employes');
+    Route::get('/employes/creer', [EmployeController::class, 'create'])->name('employes.creer');
+    Route::get('/statistiques', [StatistiqueController::class, 'index'])->name('statistiques');
+    Route::get('/statistiques/filtrer', [StatistiqueController::class, 'filtrer'])->name('statistiques.filtrer');
+
+    Route::middleware('throttle:equipe')->group(function () {
+        Route::post('/employes', [EmployeController::class, 'store'])->name('employes.ajouter');
+        Route::post('/employes/{id}/desactivation', [EmployeController::class, 'desactiver'])->name('employes.desactiver');
+        Route::post('/employes/{id}/reactivation', [EmployeController::class, 'reactiver'])->name('employes.reactiver');
+    });
 });

@@ -14,6 +14,9 @@
             @auth
                 @if (auth()->user()->aRole(RoleUtilisateur::Employe, RoleUtilisateur::Administrateur))
                     <li><x-lien-menu route="employe.accueil">Espace employé</x-lien-menu></li>
+                    @if (auth()->user()->aRole(RoleUtilisateur::Administrateur))
+                        <li><x-lien-menu route="admin.statistiques">Administration</x-lien-menu></li>
+                    @endif
                 @else
                     <li><x-lien-menu route="commandes.liste">Mes commandes</x-lien-menu></li>
                 @endif
