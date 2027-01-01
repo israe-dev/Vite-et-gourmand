@@ -77,16 +77,17 @@ class MenusTest extends TestCase
             ->assertSeeInOrder(['Entrées', 'Salade landaise', 'Fruits à coque, Moutarde, Sulfites', 'Plats', 'Desserts']);
     }
 
-    public function test_un_visiteur_se_connecte_puis_revient_au_menu(): void
+    public function test_un_visiteur_se_connecte_puis_arrive_au_formulaire_du_menu_choisi(): void
     {
-        $this->get('/menus/4')->assertSee(route('connexion', ['menu' => 4]), false);
-        $this->get('/connexion?menu=4')->assertOk();
+        $this->get('/menus/4')->assertSee(route('commande.creer', 4), false);
+        $this->get('/commander/4')->assertRedirect('/connexion');
 
         $this->post('/connexion', ['email' => 'camille.client@example.com', 'password' => 'Client-Demo2026!'])
-            ->assertRedirect('/menus/4');
+            ->assertRedirect('/commander/4');
     }
 
-    public function test_le_retour_apres_connexion_ne_sort_jamais_du_site(): void
+    // L'ancien lien /connexion?menu= ne sert plus : aucune adresse de retour ne vient de l'URL.
+    public function test_le_retour_apres_connexion_ne_vient_jamais_de_l_adresse(): void
     {
         $this->get('/connexion?menu=https://pirate.invalid')->assertOk();
         $this->get('/connexion?menu[]=4')->assertOk();
@@ -94,10 +95,15 @@ class MenusTest extends TestCase
         $this->assertNull(session('url.intended'));
     }
 
-    public function test_un_client_connecte_ne_voit_pas_de_lien_vers_une_page_absente(): void
+    public function test_un_client_connecte_peut_commander(): void
     {
-        $this->actingAs($this->client())->get('/menus/4')
-            ->assertSee('La commande en ligne ouvrira bientôt.')
+        $this->actingAs($this->client())->get('/menus/4')->assertSee(route('commande.creer', 4), false);
+    }
+
+    public function test_l_equipe_ne_voit_pas_le_bouton_commander(): void
+    {
+        $this->actingAs($this->employe())->get('/menus/4')
+            ->assertSee('utilisez un compte client')
             ->assertDontSee('>Commander<', false);
     }
 
