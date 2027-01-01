@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Horaire extends Model
 {
-    private const JOURS = [1 => 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
+    public const JOURS = [1 => 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 
     protected $table = 'horaires';
 

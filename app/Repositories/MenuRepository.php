@@ -3,6 +3,7 @@
 namespace App\Repositories;
 
 use App\Enums\FourchettePrix;
+use App\Models\ImageMenu;
 use App\Models\Menu;
 use App\Models\Regime;
 use App\Models\Theme;
@@ -39,6 +40,16 @@ class MenuRepository implements MenuRepositoryInterface
             ->findOrFail($id);
     }
 
+    public function tous(): Collection
+    {
+        return Menu::with(['theme', 'regime', 'images'])->withCount('commandes')->orderByDesc('actif')->orderBy('titre')->get();
+    }
+
+    public function trouver(int $id): Menu
+    {
+        return Menu::with(['plats', 'images'])->findOrFail($id);
+    }
+
     public function themes(): Collection
     {
         return Theme::orderBy('libelle')->get();
@@ -57,6 +68,84 @@ class MenuRepository implements MenuRepositoryInterface
     public function ajouterAuStock(int $id, int $quantite): void
     {
         Menu::whereKey($id)->increment('stock_commandes', $quantite);
+    }
+
+    public function creer(array $donnees, array $plats): Menu
+    {
+        $menu = Menu::create($donnees);
+        $menu->plats()->sync($plats);
+
+        return $menu;
+    }
+
+    public function modifier(Menu $menu, array $donnees, array $plats): void
+    {
+        $menu->update($donnees);
+        $menu->plats()->sync($plats);
+    }
+
+    public function dejaCommande(Menu $menu): bool
+    {
+        return $menu->commandes()->exists();
+    }
+
+    public function changerActif(Menu $menu, bool $actif): void
+    {
+        $menu->forceFill(['actif' => $actif])->save();
+    }
+
+    // La base retire aussi les lignes liées dans menu_plat et images_menu.
+    public function supprimer(Menu $menu): void
+    {
+        $menu->delete();
+    }
+
+    public function photos(Menu $menu): Collection
+    {
+        return $menu->images()->get();
+    }
+
+    public function trouverPhoto(int $menuId, int $photoId): ImageMenu
+    {
+        return ImageMenu::where('menu_id', $menuId)->findOrFail($photoId);
+    }
+
+    public function ajouterPhoto(Menu $menu, string $chemin, string $texte): void
+    {
+        $photo = new ImageMenu;
+        $photo->forceFill([
+            'menu_id' => $menu->id,
+            'chemin' => $chemin,
+            'texte_alternatif' => $texte,
+            'ordre' => $menu->images()->max('ordre') + 1,
+        ])->save();
+    }
+
+    public function modifierPhoto(ImageMenu $photo, string $chemin, string $texte): void
+    {
+        $photo->forceFill(['chemin' => $chemin, 'texte_alternatif' => $texte])->save();
+    }
+
+    public function supprimerPhoto(ImageMenu $photo): void
+    {
+        $photo->delete();
+    }
+
+    public function avancerPhoto(Menu $menu, int $photoId): void
+    {
+        $photo = $this->trouverPhoto($menu->id, $photoId);
+        $precedente = $menu->images()->where('ordre', '<', $photo->ordre)->reorder('ordre', 'desc')->first();
+
+        if ($precedente === null) {
+            return;
+        }
+
+        [$avant, $apres] = [$precedente->ordre, $photo->ordre];
+
+        // La base refuse deux photos au même ordre : la place 0 sert pendant l'échange.
+        $precedente->forceFill(['ordre' => 0])->save();
+        $photo->forceFill(['ordre' => $avant])->save();
+        $precedente->forceFill(['ordre' => $apres])->save();
     }
 
     // Tout le site public passe par ici : un menu désactivé n'apparaît nulle part.

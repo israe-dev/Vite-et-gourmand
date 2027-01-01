@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\ModeContact;
 use App\Enums\StatutCommande;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -25,6 +26,7 @@ class Commande extends Model
     protected $casts = [
         'statut' => StatutCommande::class,
         'date_prestation' => 'date',
+        'mode_contact_annulation' => ModeContact::class,
     ];
 
     public function utilisateur(): BelongsTo
@@ -45,6 +47,22 @@ class Commande extends Model
     public function avis(): HasOne
     {
         return $this->hasOne(Avis::class);
+    }
+
+    public function pret(): HasOne
+    {
+        return $this->hasOne(PretMateriel::class);
+    }
+
+    public function statutSuivant(): ?StatutCommande
+    {
+        return $this->statut->suivant($this->pret !== null);
+    }
+
+    // Un seul prêt, enregistré avant la fin de la commande.
+    public function peutRecevoirUnPret(): bool
+    {
+        return $this->pret === null && ! in_array($this->statut, [StatutCommande::Terminee, StatutCommande::Annulee], true);
     }
 
     // Tant que l'équipe n'a pas accepté la commande, le client peut la changer.
