@@ -17,4 +17,10 @@ interface MenuRepositoryInterface
     public function themes(): Collection;
 
     public function regimes(): Collection;
+
+    // À appeler dans une transaction : deux clients ne peuvent pas prendre la dernière place.
+    public function verrouiller(int $id): Menu;
+
+    // Une quantité négative retire du stock.
+    public function ajouterAuStock(int $id, int $quantite): void;
 }

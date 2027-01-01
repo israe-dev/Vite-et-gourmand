@@ -98,6 +98,8 @@ return [
             'driver' => 'mongodb',
             'dsn' => env('MONGODB_URI', 'mongodb://127.0.0.1:27017'),
             'database' => env('MONGODB_DATABASE', 'vite_gourmand_ecf'),
+            // Par défaut, le client attendrait 30 secondes si MongoDB est en panne.
+            'options' => ['serverSelectionTimeoutMS' => 5000, 'connectTimeoutMS' => 5000],
         ],
 
         'mariadb' => [
