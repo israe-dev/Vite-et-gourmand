@@ -6,6 +6,9 @@ return [
     'code_postal' => '33000',
     'ville' => 'Bordeaux',
 
+    // Numéro fictif, à remplacer avant une vraie mise en service.
+    'telephone' => '05 36 49 00 00',
+
     // Reçoit les messages du formulaire de contact.
     'email' => env('ATELIER_EMAIL', 'contact@example.com'),
 

@@ -56,6 +56,6 @@ class AppServiceProvider extends ServiceProvider
         // {commande} dans une route : lue par le repository, puis vérifiée par CommandePolicy.
         Route::bind('commande', fn (string $id) => app(CommandeRepositoryInterface::class)->trouver((int) $id));
 
-        View::composer('partiels.pied', fn ($vue) => $vue->with('horaires', app(HoraireRepository::class)->tous()));
+        View::composer(['partiels.pied', 'contact.formulaire'], fn ($vue) => $vue->with('horaires', app(HoraireRepository::class)->tous()));
     }
 }

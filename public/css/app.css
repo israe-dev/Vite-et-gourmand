@@ -993,6 +993,121 @@ main a:not(.btn) {
     margin-top: 1.5rem;
 }
 
+/* Page contact */
+.contact-entete {
+    max-width: 56rem;
+    margin: 0 auto 3rem;
+    font-size: 1.125rem;
+    text-align: center;
+}
+
+.contact-entete p {
+    margin-bottom: 0;
+}
+
+.contact-message {
+    border: 1px solid #DDCFC0;
+    background-color: #FFFFFF;
+}
+
+.contact-message h2 {
+    margin-bottom: 0.5rem;
+    color: var(--vg-vert);
+}
+
+.carte .contact-intro {
+    margin-bottom: 1.25rem;
+}
+
+.contact-envoi {
+    margin-top: 1.25rem;
+    text-align: right;
+}
+
+.contact-envoi .icone {
+    margin-right: 0.625rem;
+    vertical-align: -0.125rem;
+}
+
+.contact-liste {
+    margin: 1.5rem 0;
+}
+
+.contact-liste li {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.contact-liste li > :last-child {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.contact-icone {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background-color: var(--vg-vert);
+    color: #FFFFFF;
+}
+
+.contact-icone .icone {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.contact-horaires {
+    margin: 0;
+}
+
+.contact-horaires div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 0.125rem 0;
+}
+
+.contact-horaires div + div {
+    border-top: 1px solid #DDCFC0;
+}
+
+.contact-horaires dt {
+    font-weight: 400;
+}
+
+.contact-horaires dd {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.contact-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 2;
+    border-radius: 0.75rem;
+    object-fit: cover;
+}
+
+/* Très petit écran : chaque horaire garde une seule ligne. */
+@media (max-width: 24.9375rem) {
+    .contact-message,
+    .contact-coordonnees {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 23rem) {
+    .contact-horaires {
+        margin-left: -3.75rem;
+    }
+}
+
 /* Pied de page */
 .pied {
     padding: 3rem 0 1.5rem;

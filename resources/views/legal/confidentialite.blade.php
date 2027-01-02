@@ -5,7 +5,7 @@
 @section('contenu')
     <article class="container section texte">
         <h1>Politique de confidentialité</h1>
-        <p>Dernière mise à jour : 1er janvier 2027.</p>
+        <p>Dernière mise à jour : 2 janvier 2027.</p>
 
         <h2>1. Responsable des données</h2>
         <p>Vite &amp; Gourmand, {{ config('atelier.adresse') }}, {{ config('atelier.code_postal') }} {{ config('atelier.ville') }}.</p>
@@ -14,7 +14,7 @@
         <ul>
             <li><strong>Votre compte :</strong> nom, prénom, téléphone, adresse, e-mail et mot de passe haché. Ils servent à gérer votre compte et vos commandes (exécution du contrat).</li>
             <li><strong>Vos commandes et vos avis :</strong> menu, date, lieu de livraison, note et commentaire (exécution du contrat). Seuls votre prénom et votre avis sont publiés, après validation.</li>
-            <li><strong>Vos messages de contact :</strong> titre, description et e-mail. Ils servent à vous répondre (intérêt légitime). Ils sont envoyés par e-mail et ne sont pas enregistrés dans la base du site.</li>
+            <li><strong>Vos messages de contact :</strong> titre, message et e-mail ; nom, prénom et téléphone si vous les donnez. Ils servent à vous répondre (intérêt légitime). Ils sont envoyés par e-mail et ne sont pas enregistrés dans la base du site.</li>
             <li><strong>La sécurité du site :</strong> adresse IP et navigateur, pour gérer votre session et bloquer les abus (intérêt légitime).</li>
         </ul>
 
