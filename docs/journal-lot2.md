@@ -261,3 +261,18 @@ Branche `feat/design-equipe`, 1er janvier 2027.
 - **Fichiers** : `layouts/equipe.blade.php`, `espace-employe/accueil.blade.php`, `administration/statistiques.blade.php`, `components/badge-statut.blade.php`, `public/css/equipe.css`, `public/js/equipe.js`.
 - **Preuve** : `GabaritEquipeTest`, 11 tests ajoutés ; 353 tests réussis, contre 342 avant. Dans Chrome, toutes les pages de l'équipe à huit largeurs, de 1440 à 320 pixels : aucun débordement horizontal, aucune erreur dans la console.
 - **Compétences DWWM** : maquetter des interfaces utilisateur ; interfaces statiques et adaptables ; interfaces dynamiques.
+
+## Design des espaces de l'équipe, étape 2
+
+Branche `feat/design-equipe`, 2 janvier 2027.
+
+### Liste et détail des commandes
+
+- **Besoin** : comparer les commandes d'un coup d'œil, et trouver tout de suite l'étape suivante d'une commande.
+- **Liste** : une vraie table HTML de six colonnes. En dessous de 1200 pixels, le CSS montre chaque ligne comme une carte ; le HTML n'est écrit qu'une fois. Des rôles ARIA gardent la table pour les lecteurs d'écran. Une liste vide affiche une phrase, sans table.
+- **Détail** : l'étape suivante est en haut, l'annulation tout en bas dans une carte à bordure terracotta. Le suivi devient une frise dessinée en CSS. L'ordre du HTML est celui de l'affichage. Les conditions et les formulaires n'ont pas changé.
+- **Difficulté** : avec les mois écrits en entier, les six colonnes sont serrées à 1200 pixels. Le nom du client et le titre du menu passaient tous les deux sur deux lignes. Correction : une largeur minimale pour le client et une largeur fixe pour le statut. Seuls le titre du menu et le badge le plus long prennent encore deux lignes.
+- **Test de la pagination** : la base réelle n'a pas assez de commandes pour une deuxième page. Le test en copie 20 dans `vite_gourmand_test`, puis la transaction est annulée. Le premier essai a échoué, car le total est une colonne calculée par la base : la copie ne l'écrit plus.
+- **Fichiers** : `equipe/commandes/liste.blade.php`, `equipe/commandes/detail.blade.php`, `public/css/equipe.css`.
+- **Preuve** : `PresentationCommandesTest`, 16 tests ajoutés ; 369 tests réussis, contre 353 avant. Dans Chrome, la liste et le détail pour les huit statuts, de 1440 à 320 pixels : aucun débordement horizontal, contrastes d'au moins 4,5, aucune erreur dans la console.
+- **Compétences DWWM** : maquetter des interfaces utilisateur ; interfaces statiques et adaptables ; interfaces dynamiques.
