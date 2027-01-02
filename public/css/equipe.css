@@ -449,3 +449,378 @@
         width: 50%;
     }
 }
+
+/* Filtres de l'équipe : tous les champs sont facultatifs, le mot n'apporte rien. */
+.equipe .filtres .facultatif {
+    display: none;
+}
+
+/* Carte ajustée à son contenu */
+.equipe .carte-bloc {
+    height: auto;
+    padding: 1rem;
+}
+
+/* Liste des commandes */
+.equipe .filtres-commandes {
+    gap: 1rem 1.25rem;
+    padding: 1rem;
+}
+
+.equipe .filtres-commandes .champ,
+.equipe .filtres-commandes .filtres-actions {
+    margin-bottom: 0;
+}
+
+/* Même hauteur que les champs. */
+.equipe .filtres-commandes .btn {
+    padding-top: 0.5625rem;
+    padding-bottom: 0.5625rem;
+}
+
+/* D'abord le petit écran : une carte par commande. */
+.equipe .table-commandes,
+.equipe .table-commandes th,
+.equipe .table-commandes td {
+    display: block;
+}
+
+.equipe .table-commandes th {
+    font-weight: 600;
+}
+
+/* Titres de colonnes : cachés à l'écran, toujours lus par un lecteur d'écran. */
+.equipe .table-commandes thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.equipe .table-commandes tbody {
+    display: grid;
+    gap: 1rem;
+}
+
+.equipe .table-commandes tbody tr {
+    display: grid;
+    grid-template-areas: "reference statut statut" "client client client" "menu menu menu" "prestation prestation total";
+    grid-template-columns: auto 1fr auto;
+    align-content: start;
+    align-items: center;
+    column-gap: 1rem;
+    padding: 0.75rem 1rem 1rem;
+    border: 1px solid var(--eq-bordure);
+    border-radius: 0.75rem;
+    background-color: var(--vg-fond);
+}
+
+.equipe .table-commandes .col-reference {
+    grid-area: reference;
+    white-space: nowrap;
+}
+
+.equipe .table-commandes .col-reference a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+}
+
+.equipe .table-commandes .col-client {
+    grid-area: client;
+}
+
+.equipe .table-commandes .col-menu {
+    grid-area: menu;
+}
+
+.equipe .table-commandes .col-menu .discret {
+    white-space: nowrap;
+}
+
+.equipe .table-commandes .col-prestation {
+    grid-area: prestation;
+    margin-top: 0.5rem;
+}
+
+.equipe .table-commandes .col-total {
+    grid-area: total;
+    align-self: end;
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.equipe .table-commandes .col-statut {
+    grid-area: statut;
+    justify-self: end;
+}
+
+.equipe .pagination-equipe {
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.equipe .pagination-equipe a {
+    padding: 0.625rem 0;
+}
+
+/* Détail d'une commande */
+
+/* Passe en entier à la ligne suivante, au lieu d'être coupé au milieu. */
+.equipe .ensemble {
+    display: inline-block;
+}
+
+.equipe .commande-titre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.equipe .commande-titre h1,
+.equipe .commande-titre p {
+    margin: 0;
+}
+
+.equipe .commande-blocs,
+.equipe .commande-blocs > div {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+}
+
+.equipe .commande-blocs {
+    margin: 1rem 0;
+}
+
+.equipe .carte-bloc .faits {
+    margin-bottom: 0;
+}
+
+.equipe .commande-blocs .total {
+    border-top-color: var(--eq-bordure);
+}
+
+.equipe .carte-etape {
+    border-left: 5px solid var(--vg-vert);
+}
+
+.equipe .carte-etape form p {
+    margin-bottom: 0.75rem;
+}
+
+/* Frise : un trait relie les étapes, le rond plein montre la dernière. */
+.equipe .frise {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.equipe .frise li {
+    position: relative;
+    padding: 0 0 1rem 2.25rem;
+}
+
+.equipe .frise li:last-child {
+    padding-bottom: 0;
+}
+
+.equipe .frise li::before {
+    position: absolute;
+    top: 0.3125rem;
+    left: 0;
+    z-index: 1;
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 2px solid #1F4B6E;
+    border-radius: 50%;
+    background-color: var(--vg-fond);
+    content: "";
+}
+
+.equipe .frise li:last-child::before {
+    background-color: #1F4B6E;
+}
+
+.equipe .frise li:not(:last-child)::after {
+    position: absolute;
+    top: 0.75rem;
+    bottom: -0.75rem;
+    left: 0.375rem;
+    width: 2px;
+    background-color: var(--eq-bordure);
+    content: "";
+}
+
+.equipe .frise + p {
+    margin-top: 1rem;
+}
+
+/* Une seule bordure terracotta : celle de la carte. */
+.equipe .carte-annuler {
+    border-color: var(--vg-bouton);
+}
+
+.equipe .carte-annuler summary {
+    color: var(--vg-bouton-survol);
+    font-weight: 600;
+}
+
+.equipe .carte-annuler .confirmation {
+    padding: 0;
+    border: 0;
+}
+
+.equipe .carte-annuler .confirmation > p {
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 35.99rem) {
+    .equipe .carte-bloc .btn {
+        width: 100%;
+    }
+}
+
+@media (min-width: 48rem) {
+    .equipe .filtres-commandes {
+        grid-template-columns: 3fr 4fr auto;
+        align-items: start;
+        padding: 1.25rem;
+    }
+
+    /* Hauteur de l'étiquette : le bouton reste en face des champs, même avec une erreur dessous. */
+    .equipe .filtres-commandes .filtres-actions {
+        min-height: 2.75rem;
+        margin-top: 2rem;
+    }
+
+    .equipe .carte-bloc {
+        padding: 1.5rem;
+    }
+
+    .equipe .carte-etape {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+    }
+
+    .equipe .carte-etape h2 {
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    .equipe .carte-etape form {
+        text-align: right;
+    }
+}
+
+@media (min-width: 62rem) {
+    .equipe .table-commandes tbody,
+    .equipe .commande-blocs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .equipe .commande-blocs,
+    .equipe .commande-blocs > div {
+        gap: 1.5rem;
+    }
+
+    .equipe .commande-blocs {
+        margin: 1.5rem 0;
+    }
+}
+
+/* Le contenu est assez large pour les six colonnes. */
+@media (min-width: 75rem) {
+    .equipe .table-commandes {
+        display: table;
+        width: 100%;
+        border: 1px solid var(--eq-bordure);
+        border-radius: 0.75rem;
+        border-collapse: separate;
+        border-spacing: 0;
+        background-color: var(--vg-fond);
+        font-size: 0.9375rem;
+    }
+
+    .equipe .table-commandes thead {
+        position: static;
+        display: table-header-group;
+        clip-path: none;
+    }
+
+    .equipe .table-commandes tbody {
+        display: table-row-group;
+    }
+
+    .equipe .table-commandes tbody tr {
+        display: table-row;
+        background: none;
+    }
+
+    .equipe .table-commandes th,
+    .equipe .table-commandes td {
+        display: table-cell;
+        padding: 0.75rem 0.625rem;
+        vertical-align: middle;
+    }
+
+    .equipe .table-commandes th:first-child {
+        padding-left: 1rem;
+    }
+
+    .equipe .table-commandes th:last-child,
+    .equipe .table-commandes td:last-child {
+        padding-right: 1rem;
+    }
+
+    .equipe .table-commandes thead th {
+        background-color: #F1E6DA;
+        font-size: 0.875rem;
+    }
+
+    .equipe .table-commandes thead th:first-child {
+        border-top-left-radius: 0.6875rem;
+    }
+
+    .equipe .table-commandes thead th:last-child {
+        border-top-right-radius: 0.6875rem;
+    }
+
+    .equipe .table-commandes tbody th,
+    .equipe .table-commandes tbody td {
+        border-top: 1px solid var(--eq-bordure);
+    }
+
+    .equipe .table-commandes td.col-total {
+        font-weight: 400;
+    }
+
+    /* Le nom du client reste sur une ligne. À 1200 pixels, le titre du menu et le badge long en prennent deux. */
+    .equipe .table-commandes .col-client {
+        min-width: 9rem;
+    }
+
+    .equipe .table-commandes .col-statut {
+        width: 12.5rem;
+    }
+
+    .equipe .table-commandes .col-prestation {
+        white-space: nowrap;
+    }
+
+    .equipe .table-commandes .col-menu > span,
+    .equipe .table-commandes .col-prestation > span {
+        display: block;
+    }
+
+    .equipe .table-commandes td > span.virgule {
+        display: none;
+    }
+}
