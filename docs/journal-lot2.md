@@ -294,3 +294,10 @@ Branche `feat/design-public`, 2 janvier 2027.
 - **Fichiers** : `accueil.blade.php`, `partiels/entete.blade.php`, `partiels/pied.blade.php`, `layouts/public.blade.php`, `menus/detail.blade.php`, `components/carrousel.blade.php`, `components/icone.blade.php`, `public/css/app.css`, `public/js/carrousel.js`, `public/js/menu.js`, `public/images/accueil/engagement.jpg`.
 - **Preuve** : `SitePublicTest`, 13 tests ajoutés ; 382 tests réussis, contre 369 avant. Dans Chrome, les pages publiques de 1440 à 320 pixels : aucun débordement horizontal, contrastes des textes d'au moins 4,5. Carrousel : barre de 15 pixels mesurée avant la correction, 0 après. Les pages de l'équipe sont identiques avant et après le changement de `app.css`.
 - **Compétences DWWM** : maquetter des interfaces utilisateur ; interfaces statiques et adaptables ; interfaces dynamiques.
+
+### Correction : saisie des dates du Dashboard
+
+- **Problème** : dans les champs « Du » et « Au », taper l'année 2026 envoyait le filtre dès le premier chiffre, avec l'année 0002. La page se rechargeait et la saisie était perdue.
+- **Cause** : dans `statistiques.js`, l'événement `change` lançait le filtre pour tous les champs.
+- **Correction** : une date attend le bouton « Filtrer » ou la touche Entrée. La liste « Menu » filtre toujours tout de suite.
+- **Preuve** : dans Chrome, deux dates tapées touche par touche. Avant, cinq filtres envoyés et la page rechargée ; après, aucune requête avant « Filtrer » et les deux dates complètes. 382 tests réussis.
