@@ -1,0 +1,826 @@
+/* Espaces employé et administrateur, chargés après app.css. */
+/* Chaque règle commence par .equipe, classe du <body> : le site public n'est jamais touché. */
+
+.equipe {
+    --eq-menu-texte: #E8DCCF;
+    --eq-menu-groupe: #B9A596;
+    --eq-menu-actif: #48362A;
+    --eq-menu-barre: #E58A68;
+    --eq-bordure: #DCCFC0;
+    --eq-discret: #6B5B50;
+    --eq-fait-fond: #E6EDD8;
+    --eq-fait-texte: #3E4B22;
+    --eq-lateral: 15.5rem;
+    --eq-haut: 5rem;
+    background-color: var(--vg-carte);
+}
+
+/* Passe au-dessus du menu, avec des couleurs visibles sur son fond sombre. */
+.equipe .lien-evitement {
+    background-color: var(--vg-fond);
+    color: var(--vg-brun);
+}
+
+.equipe .lien-evitement:focus-visible {
+    outline-offset: -6px;
+}
+
+/* Cadre : d'abord le téléphone, où le menu pousse la page vers le bas. */
+.equipe .cadre {
+    background-color: var(--vg-brun);
+    color: var(--eq-menu-texte);
+}
+
+.equipe .cadre-barre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding: 0.75rem 1rem;
+}
+
+.equipe .cadre-logo {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+}
+
+.equipe .cadre-logo img {
+    width: 10.25rem;
+    height: auto;
+}
+
+.equipe .cadre-bouton {
+    min-height: 2.875rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--vg-fond);
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--vg-fond);
+    font-weight: 600;
+}
+
+.equipe .cadre-bouton svg {
+    margin-right: 0.625rem;
+    vertical-align: -0.25rem;
+}
+
+.equipe .cadre-bouton[aria-expanded="true"] .cadre-ouvrir,
+.equipe .cadre-bouton[aria-expanded="false"] .cadre-fermer,
+.equipe .cadre-menu-ferme {
+    display: none;
+}
+
+.equipe .cadre-menu {
+    padding: 0 0.5rem 0.75rem;
+}
+
+.equipe .cadre-identite {
+    margin: 0 0.5rem;
+    padding: 0.75rem 0;
+    border-top: 1px solid var(--eq-menu-actif);
+    border-bottom: 1px solid var(--eq-menu-actif);
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+}
+
+.equipe .cadre-identite strong {
+    color: var(--vg-fond);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.equipe .cadre-groupe {
+    margin: 1.25rem 0 0.25rem;
+    padding-left: 1rem;
+    color: var(--eq-menu-groupe);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+.equipe .cadre nav ul {
+    margin: 0;
+}
+
+.equipe .cadre nav li + li {
+    margin-top: 0.125rem;
+}
+
+/* La barre de gauche garde sa place sur chaque lien : le texte ne bouge pas quand il devient actif. */
+.equipe .cadre nav a,
+.equipe .cadre-compte a,
+.equipe .cadre-compte button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.6875rem;
+    border: 0;
+    border-left: 5px solid transparent;
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--eq-menu-texte);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.equipe .cadre nav a:hover,
+.equipe .cadre-compte a:hover,
+.equipe .cadre-compte button:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+}
+
+.equipe .cadre nav a[aria-current] {
+    border-left-color: var(--eq-menu-barre);
+    background-color: var(--eq-menu-actif);
+    color: var(--vg-fond);
+    font-weight: 700;
+}
+
+.equipe .cadre-compte {
+    margin: 0.75rem 0 0;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--eq-menu-actif);
+}
+
+.equipe .cadre-ici {
+    margin: 0;
+    padding: 0.625rem 1rem 0.625rem 0.6875rem;
+    border-left: 5px solid var(--eq-menu-barre);
+    background-color: var(--eq-menu-actif);
+    color: var(--vg-fond);
+    font-size: 0.9375rem;
+}
+
+/* Contour à l'intérieur : le défilement du menu latéral ne le coupe pas. */
+.equipe .cadre a:focus-visible,
+.equipe .cadre button:focus-visible {
+    outline-color: var(--vg-fond);
+    outline-offset: -3px;
+}
+
+.equipe .cadre .cadre-bouton:focus-visible {
+    outline-offset: 3px;
+}
+
+/* Ordinateur : logo et menu fixes à gauche, compte en haut à droite. */
+@media (min-width: 62rem) {
+    .equipe {
+        padding-left: var(--eq-lateral);
+    }
+
+    .equipe .cadre {
+        border-bottom: 1px solid var(--eq-bordure);
+        background-color: var(--vg-fond);
+    }
+
+    .equipe .cadre-barre,
+    .equipe .cadre-lateral {
+        position: fixed;
+        left: 0;
+        width: var(--eq-lateral);
+        background-color: var(--vg-brun);
+    }
+
+    .equipe .cadre-barre {
+        top: 0;
+        height: var(--eq-haut);
+        padding: 0 1.5rem;
+    }
+
+    .equipe .cadre-logo img {
+        width: 12.5rem;
+    }
+
+    .equipe .cadre-bouton,
+    .equipe .cadre-ici {
+        display: none;
+    }
+
+    .equipe .cadre-lateral {
+        top: var(--eq-haut);
+        bottom: 0;
+        padding: 0 1rem 1.5rem;
+        overflow-y: auto;
+    }
+
+    /* Un menu fermé sur un petit écran réapparaît si l'écran s'agrandit. */
+    .equipe .cadre-menu {
+        display: block;
+        padding: 0;
+    }
+
+    .equipe .cadre-compte {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.75rem;
+        margin: 0;
+        padding: 0.5rem 2rem;
+        border: 0;
+    }
+
+    .equipe .cadre-compte a,
+    .equipe .cadre-compte button {
+        padding: 0.5rem 1rem;
+        border: 1px solid;
+        color: var(--vg-brun);
+    }
+
+    .equipe .cadre-compte button {
+        color: var(--vg-bouton);
+    }
+
+    /* Le contour garde sa couleur, le fond la reprend. */
+    .equipe .cadre-compte a:hover,
+    .equipe .cadre-compte button:hover {
+        border-color: var(--vg-brun);
+        background-color: var(--vg-brun);
+        color: var(--vg-fond);
+        text-decoration: none;
+    }
+
+    .equipe .cadre-compte button:hover {
+        border-color: var(--vg-bouton);
+        background-color: var(--vg-bouton);
+    }
+
+    .equipe .cadre-compte a:focus-visible,
+    .equipe .cadre-compte button:focus-visible {
+        outline-color: var(--vg-brun);
+        outline-offset: 3px;
+    }
+
+    .equipe main .container {
+        max-width: 90rem;
+        margin-left: 0;
+        padding-right: 2rem;
+        padding-left: 2rem;
+    }
+}
+
+/* Contenu */
+.equipe main .container {
+    --bs-gutter-x: 2rem;
+}
+
+.equipe .section-equipe {
+    padding-top: 2rem;
+}
+
+.equipe .section-equipe h1 {
+    font-size: clamp(1.75rem, 4vw, 2.25rem);
+}
+
+/* Le sous-titre reste proche du titre. */
+.equipe h1 + .discret {
+    margin-top: -0.75rem;
+}
+
+.equipe .discret {
+    color: var(--eq-discret);
+}
+
+.equipe .carte {
+    border: 1px solid var(--eq-bordure);
+    background-color: var(--vg-fond);
+}
+
+/* Messages */
+.equipe .message {
+    border: 1px solid;
+    border-radius: 0.5rem;
+    font-weight: 600;
+}
+
+.equipe .message-succes {
+    border-color: #A9BB84;
+    background-color: var(--eq-fait-fond);
+    color: var(--eq-fait-texte);
+}
+
+.equipe .message-erreur {
+    border-color: var(--vg-erreur);
+    background-color: #FCEDEA;
+    color: var(--vg-erreur);
+}
+
+/* Statut d'une commande */
+.equipe .badge-statut {
+    display: inline-block;
+    padding: 0.1875rem 0.75rem;
+    border-radius: 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.equipe .badge-attente {
+    background-color: #FCEBC8;
+    color: #6B4300;
+}
+
+.equipe .badge-en-cours {
+    background-color: #DFECF6;
+    color: #1F4B6E;
+}
+
+.equipe .badge-materiel {
+    background-color: #FBE3D9;
+    color: #8A3216;
+}
+
+.equipe .badge-fait {
+    background-color: var(--eq-fait-fond);
+    color: var(--eq-fait-texte);
+}
+
+.equipe .badge-annule {
+    background-color: #ECE6DF;
+    color: #5C4F46;
+}
+
+/* Accueil */
+.equipe .titre-rubrique {
+    margin: 2rem 0 1rem;
+    font-family: var(--vg-texte);
+    font-size: 1.25rem;
+}
+
+.equipe .acces {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+}
+
+.equipe .acces a {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.625rem;
+    height: 100%;
+    padding: 1rem;
+    border: 1px solid var(--eq-bordure);
+    border-radius: 0.75rem;
+    background-color: var(--vg-fond);
+    text-decoration: none;
+}
+
+.equipe .acces a:hover {
+    border-color: var(--vg-bordure);
+}
+
+.equipe .acces a:hover .acces-texte {
+    text-decoration: underline;
+}
+
+.equipe .acces-texte {
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.equipe .rubriques {
+    margin: 0;
+    border: 1px solid var(--eq-bordure);
+    border-radius: 0.75rem;
+    background-color: var(--vg-fond);
+}
+
+.equipe .rubriques li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 2rem;
+    padding: 1rem 1.25rem;
+}
+
+.equipe .rubriques li + li {
+    border-top: 1px solid var(--eq-bordure);
+}
+
+.equipe .rubriques h3 {
+    margin: 0;
+    font-family: var(--vg-texte);
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.equipe .rubriques p {
+    margin: 0;
+}
+
+.equipe .rubriques-liens {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.equipe .rubriques-liens a {
+    padding: 0.625rem 0;
+}
+
+@media (min-width: 36rem) {
+    .equipe .acces {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 62rem) {
+    .equipe .acces {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+    }
+
+    .equipe .acces a {
+        padding: 1.25rem;
+    }
+}
+
+/* Ordinateur étroit : le menu latéral prend de la place, le contenu en demande plus. */
+@media (min-width: 62rem) and (max-width: 74.99rem) {
+    .equipe .lignes > li {
+        grid-template-columns: 6fr 4fr 5fr;
+        column-gap: 1rem;
+    }
+
+    .equipe .row > .col-lg-4 {
+        width: 50%;
+    }
+}
+
+/* Filtres de l'équipe : tous les champs sont facultatifs, le mot n'apporte rien. */
+.equipe .filtres .facultatif {
+    display: none;
+}
+
+/* Carte ajustée à son contenu */
+.equipe .carte-bloc {
+    height: auto;
+    padding: 1rem;
+}
+
+/* Liste des commandes */
+.equipe .filtres-commandes {
+    gap: 1rem 1.25rem;
+    padding: 1rem;
+}
+
+.equipe .filtres-commandes .champ,
+.equipe .filtres-commandes .filtres-actions {
+    margin-bottom: 0;
+}
+
+/* Même hauteur que les champs. */
+.equipe .filtres-commandes .btn {
+    padding-top: 0.5625rem;
+    padding-bottom: 0.5625rem;
+}
+
+/* D'abord le petit écran : une carte par commande. */
+.equipe .table-commandes,
+.equipe .table-commandes th,
+.equipe .table-commandes td {
+    display: block;
+}
+
+.equipe .table-commandes th {
+    font-weight: 600;
+}
+
+/* Titres de colonnes : cachés à l'écran, toujours lus par un lecteur d'écran. */
+.equipe .table-commandes thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.equipe .table-commandes tbody {
+    display: grid;
+    gap: 1rem;
+}
+
+.equipe .table-commandes tbody tr {
+    display: grid;
+    grid-template-areas: "reference statut statut" "client client client" "menu menu menu" "prestation prestation total";
+    grid-template-columns: auto 1fr auto;
+    align-content: start;
+    align-items: center;
+    column-gap: 1rem;
+    padding: 0.75rem 1rem 1rem;
+    border: 1px solid var(--eq-bordure);
+    border-radius: 0.75rem;
+    background-color: var(--vg-fond);
+}
+
+.equipe .table-commandes .col-reference {
+    grid-area: reference;
+    white-space: nowrap;
+}
+
+.equipe .table-commandes .col-reference a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+}
+
+.equipe .table-commandes .col-client {
+    grid-area: client;
+}
+
+.equipe .table-commandes .col-menu {
+    grid-area: menu;
+}
+
+.equipe .table-commandes .col-menu .discret {
+    white-space: nowrap;
+}
+
+.equipe .table-commandes .col-prestation {
+    grid-area: prestation;
+    margin-top: 0.5rem;
+}
+
+.equipe .table-commandes .col-total {
+    grid-area: total;
+    align-self: end;
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.equipe .table-commandes .col-statut {
+    grid-area: statut;
+    justify-self: end;
+}
+
+.equipe .pagination-equipe {
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.equipe .pagination-equipe a {
+    padding: 0.625rem 0;
+}
+
+/* Détail d'une commande */
+
+/* Passe en entier à la ligne suivante, au lieu d'être coupé au milieu. */
+.equipe .ensemble {
+    display: inline-block;
+}
+
+.equipe .commande-titre {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.equipe .commande-titre h1,
+.equipe .commande-titre p {
+    margin: 0;
+}
+
+.equipe .commande-blocs,
+.equipe .commande-blocs > div {
+    display: grid;
+    align-content: start;
+    gap: 1rem;
+}
+
+.equipe .commande-blocs {
+    margin: 1rem 0;
+}
+
+.equipe .carte-bloc .faits {
+    margin-bottom: 0;
+}
+
+.equipe .commande-blocs .total {
+    border-top-color: var(--eq-bordure);
+}
+
+.equipe .carte-etape {
+    border-left: 5px solid var(--vg-vert);
+}
+
+.equipe .carte-etape form p {
+    margin-bottom: 0.75rem;
+}
+
+/* Frise : un trait relie les étapes, le rond plein montre la dernière. */
+.equipe .frise {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.equipe .frise li {
+    position: relative;
+    padding: 0 0 1rem 2.25rem;
+}
+
+.equipe .frise li:last-child {
+    padding-bottom: 0;
+}
+
+.equipe .frise li::before {
+    position: absolute;
+    top: 0.3125rem;
+    left: 0;
+    z-index: 1;
+    width: 0.875rem;
+    height: 0.875rem;
+    border: 2px solid #1F4B6E;
+    border-radius: 50%;
+    background-color: var(--vg-fond);
+    content: "";
+}
+
+.equipe .frise li:last-child::before {
+    background-color: #1F4B6E;
+}
+
+.equipe .frise li:not(:last-child)::after {
+    position: absolute;
+    top: 0.75rem;
+    bottom: -0.75rem;
+    left: 0.375rem;
+    width: 2px;
+    background-color: var(--eq-bordure);
+    content: "";
+}
+
+.equipe .frise + p {
+    margin-top: 1rem;
+}
+
+/* Une seule bordure terracotta : celle de la carte. */
+.equipe .carte-annuler {
+    border-color: var(--vg-bouton);
+}
+
+.equipe .carte-annuler summary {
+    color: var(--vg-bouton-survol);
+    font-weight: 600;
+}
+
+.equipe .carte-annuler .confirmation {
+    padding: 0;
+    border: 0;
+}
+
+.equipe .carte-annuler .confirmation > p {
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 35.99rem) {
+    .equipe .carte-bloc .btn {
+        width: 100%;
+    }
+}
+
+@media (min-width: 48rem) {
+    .equipe .filtres-commandes {
+        grid-template-columns: 3fr 4fr auto;
+        align-items: start;
+        padding: 1.25rem;
+    }
+
+    /* Hauteur de l'étiquette : le bouton reste en face des champs, même avec une erreur dessous. */
+    .equipe .filtres-commandes .filtres-actions {
+        min-height: 2.75rem;
+        margin-top: 2rem;
+    }
+
+    .equipe .carte-bloc {
+        padding: 1.5rem;
+    }
+
+    .equipe .carte-etape {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
+    }
+
+    .equipe .carte-etape h2 {
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+    .equipe .carte-etape form {
+        text-align: right;
+    }
+}
+
+@media (min-width: 62rem) {
+    .equipe .table-commandes tbody,
+    .equipe .commande-blocs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .equipe .commande-blocs,
+    .equipe .commande-blocs > div {
+        gap: 1.5rem;
+    }
+
+    .equipe .commande-blocs {
+        margin: 1.5rem 0;
+    }
+}
+
+/* Le contenu est assez large pour les six colonnes. */
+@media (min-width: 75rem) {
+    .equipe .table-commandes {
+        display: table;
+        width: 100%;
+        border: 1px solid var(--eq-bordure);
+        border-radius: 0.75rem;
+        border-collapse: separate;
+        border-spacing: 0;
+        background-color: var(--vg-fond);
+        font-size: 0.9375rem;
+    }
+
+    .equipe .table-commandes thead {
+        position: static;
+        display: table-header-group;
+        clip-path: none;
+    }
+
+    .equipe .table-commandes tbody {
+        display: table-row-group;
+    }
+
+    .equipe .table-commandes tbody tr {
+        display: table-row;
+        background: none;
+    }
+
+    .equipe .table-commandes th,
+    .equipe .table-commandes td {
+        display: table-cell;
+        padding: 0.75rem 0.625rem;
+        vertical-align: middle;
+    }
+
+    .equipe .table-commandes th:first-child {
+        padding-left: 1rem;
+    }
+
+    .equipe .table-commandes th:last-child,
+    .equipe .table-commandes td:last-child {
+        padding-right: 1rem;
+    }
+
+    .equipe .table-commandes thead th {
+        background-color: #F1E6DA;
+        font-size: 0.875rem;
+    }
+
+    .equipe .table-commandes thead th:first-child {
+        border-top-left-radius: 0.6875rem;
+    }
+
+    .equipe .table-commandes thead th:last-child {
+        border-top-right-radius: 0.6875rem;
+    }
+
+    .equipe .table-commandes tbody th,
+    .equipe .table-commandes tbody td {
+        border-top: 1px solid var(--eq-bordure);
+    }
+
+    .equipe .table-commandes td.col-total {
+        font-weight: 400;
+    }
+
+    /* Le nom du client reste sur une ligne. À 1200 pixels, le titre du menu et le badge long en prennent deux. */
+    .equipe .table-commandes .col-client {
+        min-width: 9rem;
+    }
+
+    .equipe .table-commandes .col-statut {
+        width: 12.5rem;
+    }
+
+    .equipe .table-commandes .col-prestation {
+        white-space: nowrap;
+    }
+
+    .equipe .table-commandes .col-menu > span,
+    .equipe .table-commandes .col-prestation > span {
+        display: block;
+    }
+
+    .equipe .table-commandes td > span.virgule {
+        display: none;
+    }
+}

@@ -1,6 +1,6 @@
 @extends('layouts.equipe')
 
-@section('titre', 'Statistiques')
+@section('titre', 'Dashboard')
 
 @push('scripts')
     <script src="{{ asset('vendor/chartjs/chart-4.6.4.umd.min.js') }}" defer></script>
@@ -8,7 +8,8 @@
 @endpush
 
 @section('page')
-    <h1>Statistiques par menu</h1>
+    <h1>Dashboard</h1>
+    <h2 class="h4">Statistiques par menu</h2>
     <p>Montants des menus, remise comprise. La livraison et les commandes annulées ne sont pas comptées. La période porte sur la date de la commande.</p>
 
     <form class="carte filtres" method="get" action="{{ route('admin.statistiques') }}" aria-label="Filtrer les statistiques" data-statistiques="{{ route('admin.statistiques.filtrer') }}">

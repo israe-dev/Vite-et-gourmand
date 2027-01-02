@@ -243,3 +243,36 @@ Branche `feat/gestion`, 1er janvier 2027.
 - **Fichiers** : `StatistiqueRepository.php`, `StatistiqueService.php`, `public/js/statistiques.js`, vues `administration/`.
 - **Preuve** : `PageStatistiquesTest` ; 10 commandes et 3 194,40 € affichés dans Chrome ; filtre sans rechargement.
 - **Compétences DWWM** : interfaces dynamiques ; composants d'accès aux données SQL et NoSQL.
+
+## Design des espaces de l'équipe, étape 1
+
+Branche `feat/design-equipe`, 1er janvier 2027.
+
+### Nouveau cadre et page d'accueil
+
+- **Besoin** : séparer les espaces de l'équipe du site public, avec un menu toujours visible sur ordinateur et un accueil qui mène au travail à faire.
+- **Choix** : le layout de l'équipe devient une page complète, sans le pied de page public. Chaque bloc du menu est écrit une seule fois : le CSS le place à gauche sur ordinateur, et sous un bouton « Menu » en dessous de 62rem. Toutes les règles commencent par `.equipe`, pour ne pas toucher le site public. Le groupe « Administration » n'est pas envoyé à un employé ; les routes gardent leur propre contrôle.
+- **Accueil** : six accès, dans l'ordre du parcours d'une commande. Ils utilisent le filtre qui existait déjà : aucune requête ajoutée.
+- **Dashboard** : l'administrateur trouve les statistiques sous le nom « Dashboard », juste après l'accueil dans le menu et en premier dans « Gérer le site ». La route et l'adresse n'ont pas changé. Un employé ne reçoit ni ce mot ni ce lien.
+- **Compte** : sur ordinateur, « Voir le site », « Mon profil » et « Déconnexion » sont des boutons à contour. « Déconnexion » a une autre couleur et reste un formulaire `POST`.
+- **Accessibilité** : la page active a un fond, un texte en gras et une barre, pas seulement une couleur. Échap ferme le menu et remet le focus sur le bouton. Sans JavaScript, le menu reste ouvert.
+- **Difficulté** : sur téléphone, le menu ouvert s'affichait un instant avant d'être fermé par le script, et la page sautait (décalage mesuré dans Chrome : 0,88). Correction : `blocking="render"` sur ce script, qui est exécuté avant le premier affichage. Décalage de l'accueil après correction : 0,015. Un navigateur qui ne connaît pas cet attribut l'ignore : le saut peut y rester.
+- **Autre correction** : entre 992 et 1200 pixels, le menu latéral réduit la place du contenu. L'e-mail d'un employé était coupé et les photos étaient trop étroites. Les colonnes sont ajustées dans `equipe.css`.
+- **Fichiers** : `layouts/equipe.blade.php`, `espace-employe/accueil.blade.php`, `administration/statistiques.blade.php`, `components/badge-statut.blade.php`, `public/css/equipe.css`, `public/js/equipe.js`.
+- **Preuve** : `GabaritEquipeTest`, 11 tests ajoutés ; 353 tests réussis, contre 342 avant. Dans Chrome, toutes les pages de l'équipe à huit largeurs, de 1440 à 320 pixels : aucun débordement horizontal, aucune erreur dans la console.
+- **Compétences DWWM** : maquetter des interfaces utilisateur ; interfaces statiques et adaptables ; interfaces dynamiques.
+
+## Design des espaces de l'équipe, étape 2
+
+Branche `feat/design-equipe`, 2 janvier 2027.
+
+### Liste et détail des commandes
+
+- **Besoin** : comparer les commandes d'un coup d'œil, et trouver tout de suite l'étape suivante d'une commande.
+- **Liste** : une vraie table HTML de six colonnes. En dessous de 1200 pixels, le CSS montre chaque ligne comme une carte ; le HTML n'est écrit qu'une fois. Des rôles ARIA gardent la table pour les lecteurs d'écran. Une liste vide affiche une phrase, sans table.
+- **Détail** : l'étape suivante est en haut, l'annulation tout en bas dans une carte à bordure terracotta. Le suivi devient une frise dessinée en CSS. L'ordre du HTML est celui de l'affichage. Les conditions et les formulaires n'ont pas changé.
+- **Difficulté** : avec les mois écrits en entier, les six colonnes sont serrées à 1200 pixels. Le nom du client et le titre du menu passaient tous les deux sur deux lignes. Correction : une largeur minimale pour le client et une largeur fixe pour le statut. Seuls le titre du menu et le badge le plus long prennent encore deux lignes.
+- **Test de la pagination** : la base réelle n'a pas assez de commandes pour une deuxième page. Le test en copie 20 dans `vite_gourmand_test`, puis la transaction est annulée. Le premier essai a échoué, car le total est une colonne calculée par la base : la copie ne l'écrit plus.
+- **Fichiers** : `equipe/commandes/liste.blade.php`, `equipe/commandes/detail.blade.php`, `public/css/equipe.css`.
+- **Preuve** : `PresentationCommandesTest`, 16 tests ajoutés ; 369 tests réussis, contre 353 avant. Dans Chrome, la liste et le détail pour les huit statuts, de 1440 à 320 pixels : aucun débordement horizontal, contrastes d'au moins 4,5, aucune erreur dans la console.
+- **Compétences DWWM** : maquetter des interfaces utilisateur ; interfaces statiques et adaptables ; interfaces dynamiques.
