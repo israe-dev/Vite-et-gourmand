@@ -4,8 +4,16 @@
 @section('description', 'Vite & Gourmand, traiteur à Bordeaux : des menus de fête, classiques, végétariens et vegan livrés chez vous.')
 
 @push('scripts')
-    <script src="{{ asset('js/carrousel.js') }}" defer></script>
+    <script src="{{ asset('js/carrousel.js') }}" defer blocking="render"></script>
 @endpush
+
+@php
+    $photos = [
+        ['adresse' => asset('images/accueil/carrousel-1.jpg'), 'texte' => 'Buffet de réception avec chauffe-plats et grands bouquets de fleurs', 'largeur' => 1600, 'hauteur' => 800],
+        ['adresse' => asset('images/accueil/carrousel-2.jpg'), 'texte' => 'Tartelettes aux myrtilles et à la crème sur une table en extérieur', 'largeur' => 1600, 'hauteur' => 800],
+        ['adresse' => asset('images/accueil/carrousel-3.jpg'), 'texte' => 'Verrines aux fruits rouges et bonbons sur un buffet de desserts', 'largeur' => 1600, 'hauteur' => 800],
+    ];
+@endphp
 
 @section('contenu')
     <section class="bandeau" aria-labelledby="titre-page">
@@ -17,19 +25,7 @@
                     <a class="btn bouton-principal" href="{{ route('menus') }}">Découvrir nos menus</a>
                 </div>
                 <div class="col-12 col-lg-7">
-                    {{-- Sans JavaScript, les photos défilent au doigt ou avec les flèches du clavier. --}}
-                    <div class="carrousel" role="group" aria-roledescription="carrousel" aria-label="Nos buffets en photos" data-carrousel>
-                        <ul class="carrousel-piste list-unstyled" tabindex="0" aria-label="Photos, à faire défiler">
-                            <li><img src="{{ asset('images/accueil/carrousel-1.jpg') }}" alt="Buffet de réception avec chauffe-plats et grands bouquets de fleurs" width="1600" height="800"></li>
-                            <li><img src="{{ asset('images/accueil/carrousel-2.jpg') }}" alt="Tartelettes aux myrtilles et à la crème sur une table en extérieur" width="1600" height="800" loading="lazy"></li>
-                            <li><img src="{{ asset('images/accueil/carrousel-3.jpg') }}" alt="Verrines aux fruits rouges et bonbons sur un buffet de desserts" width="1600" height="800" loading="lazy"></li>
-                        </ul>
-                        <div class="carrousel-commandes" hidden>
-                            <button class="btn bouton-vert" type="button" data-pas="-1">Précédente</button>
-                            <p class="carrousel-position" role="status"></p>
-                            <button class="btn bouton-vert" type="button" data-pas="1">Suivante</button>
-                        </div>
-                    </div>
+                    <x-carrousel nom="Nos buffets en photos" :photos="$photos" />
                 </div>
             </div>
         </div>
@@ -37,9 +33,9 @@
 
     <section class="container section" aria-label="Nos atouts">
         <div class="row g-4">
-            <div class="col-12 col-md-4"><div class="carte"><h2 class="h4">Livraison à l'heure</h2><p>Vos repas arrivent frais, au moment prévu.</p></div></div>
-            <div class="col-12 col-md-4"><div class="carte"><h2 class="h4">Adapté à vos besoins</h2><p>Des menus classiques, végétariens, vegan ou sans gluten.</p></div></div>
-            <div class="col-12 col-md-4"><div class="carte"><h2 class="h4">Une expérience reconnue</h2><p>25 ans de savoir-faire à Bordeaux.</p></div></div>
+            <div class="col-12 col-md-4"><div class="carte atout"><x-icone nom="horloge" /><h2 class="h4">Livraison à l'heure</h2><p>Vos repas arrivent frais, au moment prévu.</p></div></div>
+            <div class="col-12 col-md-4"><div class="carte atout"><x-icone nom="coeur" /><h2 class="h4">Adapté à vos besoins</h2><p>Des menus classiques, végétariens, vegan ou sans gluten.</p></div></div>
+            <div class="col-12 col-md-4"><div class="carte atout"><x-icone nom="medaille" /><h2 class="h4">Une expérience reconnue</h2><p>25 ans de savoir-faire à Bordeaux.</p></div></div>
         </div>
     </section>
 
@@ -72,12 +68,20 @@
     @endif
 
     <section class="container section" aria-labelledby="titre-engagements">
-        <h2 id="titre-engagements">Les engagements de l'équipe</h2>
-        <ul class="engagements">
-            <li><strong>Produits locaux :</strong> des ingrédients de la région bordelaise, en circuits courts.</li>
-            <li><strong>Allergènes :</strong> ils sont indiqués pour chaque plat, sur la fiche du menu.</li>
-            <li><strong>Respect des délais :</strong> une livraison à Bordeaux et dans les environs, à l'heure choisie.</li>
-        </ul>
+        <div class="row gy-4 gx-lg-5 align-items-center">
+            <div class="col-12 col-lg-6">
+                <img class="photo-engagement" src="{{ asset('images/accueil/engagement.jpg') }}" alt="Un cuisinier en veste blanche fait flamber un plat dans une cuisine professionnelle" width="1000" height="800" loading="lazy">
+            </div>
+            <div class="col-12 col-lg-6">
+                <h2 id="titre-engagements">Notre engagement professionnel</h2>
+                <p>Pour la réussite de votre événement, l'équipe de Julie et José s'engage sur trois points :</p>
+                <ul class="engagements list-unstyled">
+                    <li><x-icone nom="coche" /><span><strong>Produits locaux :</strong> des ingrédients de la région bordelaise, en circuits courts.</span></li>
+                    <li><x-icone nom="coche" /><span><strong>Allergènes :</strong> ils sont indiqués pour chaque plat, sur la fiche du menu.</span></li>
+                    <li><x-icone nom="coche" /><span><strong>Respect des délais :</strong> une livraison à Bordeaux et dans les environs, à l'heure choisie.</span></li>
+                </ul>
+            </div>
+        </div>
     </section>
 
     <section class="container section" aria-labelledby="titre-avis">

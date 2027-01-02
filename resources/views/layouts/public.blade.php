@@ -9,6 +9,7 @@
     <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
     <link rel="stylesheet" href="{{ asset('vendor/bootstrap/bootstrap.min.css') }}">
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <script src="{{ asset('js/menu.js') }}" defer blocking="render"></script>
     @stack('scripts')
 </head>
 <body>
