@@ -301,3 +301,20 @@ Branche `feat/design-public`, 2 janvier 2027.
 - **Cause** : dans `statistiques.js`, l'événement `change` lançait le filtre pour tous les champs.
 - **Correction** : une date attend le bouton « Filtrer » ou la touche Entrée. La liste « Menu » filtre toujours tout de suite.
 - **Preuve** : dans Chrome, deux dates tapées touche par touche. Avant, cinq filtres envoyés et la page rechargée ; après, aucune requête avant « Filtrer » et les deux dates complètes. 382 tests réussis.
+
+## Page contact
+
+Branche `feat/contact`, 2 janvier 2027.
+
+### Formulaire et coordonnées
+
+- **Besoin** : reprendre la présentation de la page contact de l'ancien site : un formulaire d'un côté, les coordonnées de l'atelier de l'autre.
+- **Formulaire** : nom, prénom et téléphone sont ajoutés, mais restent facultatifs. Leurs règles viennent du trait `ReglesCoordonnees`, déjà utilisé par l'inscription. Une personne connectée trouve ses informations déjà remplies. Le titre reste libre, comme le demande le sujet.
+- **Coordonnées** : l'adresse, le téléphone et l'e-mail viennent de `config/atelier.php`, les horaires viennent de la base. Le numéro de téléphone est fictif.
+- **E-mail** : les trois nouvelles valeurs apparaissent seulement si elles sont remplies. Rien n'est enregistré en base. Le contrôleur n'a pas changé.
+- **Données personnelles** : pas de case à cocher, car la politique du site repose sur l'intérêt légitime. Elle cite maintenant les trois nouvelles données.
+- **Sources** : photo de la salle : Unsplash ; cinq icônes Bootstrap Icons 1.11.3, licence MIT.
+- **Difficulté** : avec la barre de défilement visible, la page débordait de quelques pixels à 992 pixels, et « Dimanche » passait sur deux lignes à 360 pixels. Correction : un espace plus petit entre les cartes en dessous de 1200 pixels, et des horaires sur toute la largeur de la carte sur les très petits écrans.
+- **Fichiers** : `contact/formulaire.blade.php`, `ContactRequest.php`, `MessageDeContact.php`, `emails/message-de-contact.blade.php`, `AppServiceProvider.php`, `config/atelier.php`, `components/icone.blade.php`, `legal/confidentialite.blade.php`, `public/css/app.css`, `public/images/contact/atelier.jpg`.
+- **Preuve** : `PageContactTest`, 7 tests ajoutés ; 389 tests réussis, contre 382 avant. Dans Chrome, de 1440 à 320 pixels : aucun débordement horizontal, contrastes d'au moins 4,5. Un message fictif, envoyé sans JavaScript, est reçu dans Mailpit.
+- **Compétences DWWM** : maquetter des interfaces utilisateur ; interfaces statiques et adaptables ; composants métier côté serveur.
