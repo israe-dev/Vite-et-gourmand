@@ -6,6 +6,16 @@
 @section('titre', $menu->titre)
 @section('description', $menu->description)
 
+@php
+    $photos = $menu->images->map(fn ($image) => ['adresse' => asset($image->chemin), 'texte' => $image->texte_alternatif, 'largeur' => 1200, 'hauteur' => 800])->values()->all();
+@endphp
+
+@if (count($photos) > 1)
+    @push('scripts')
+        <script src="{{ asset('js/carrousel.js') }}" defer blocking="render"></script>
+    @endpush
+@endif
+
 @section('contenu')
     <div class="container section">
         <p><a href="{{ route('menus') }}">Retour à tous les menus</a></p>
@@ -14,11 +24,7 @@
 
         <div class="row gy-4 gx-lg-5">
             <div class="col-12 col-lg-7">
-                <div class="galerie">
-                    @foreach ($menu->images as $image)
-                        <img src="{{ asset($image->chemin) }}" alt="{{ $image->texte_alternatif }}" width="1200" height="800" @if (! $loop->first) loading="lazy" @endif>
-                    @endforeach
-                </div>
+                <x-carrousel class="carrousel-menu" :nom="'Photos : '.$menu->titre" :photos="$photos" />
                 <p class="mt-4">{{ $menu->description }}</p>
             </div>
 

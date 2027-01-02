@@ -94,8 +94,9 @@ async function filtrer() {
     }
 }
 
-formulaire.addEventListener('change', () => {
-    if (formulaire.reportValidity()) {
+// Une date attend le bouton « Filtrer » : au clavier, l'année 2026 passe d'abord par 0002, puis 0020 et 0202.
+formulaire.addEventListener('change', (evenement) => {
+    if (evenement.target.type !== 'date' && formulaire.reportValidity()) {
         filtrer();
     }
 });

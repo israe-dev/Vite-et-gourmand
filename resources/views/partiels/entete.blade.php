@@ -1,33 +1,47 @@
 @use('App\Enums\RoleUtilisateur')
 
+@php
+    $compte = auth()->user();
+
+    // Boutons de droite : route => texte. Simple affichage, les routes contrôlent elles-mêmes le rôle.
+    $boutons = match (true) {
+        $compte === null => ['connexion' => 'Connexion', 'inscription' => "S'inscrire"],
+        $compte->aRole(RoleUtilisateur::Administrateur) => ['employe.accueil' => 'Espace administrateur', 'profil' => 'Mon profil'],
+        $compte->aRole(RoleUtilisateur::Employe) => ['employe.accueil' => 'Espace employé', 'profil' => 'Mon profil'],
+        default => ['commandes.liste' => 'Mes commandes', 'profil' => 'Mon profil'],
+    };
+    $couleurs = ['connexion' => 'entete-bouton-terracotta', 'inscription' => 'entete-bouton-plein'];
+@endphp
+
 <header class="entete">
-    <nav class="container entete-nav" aria-label="Navigation principale">
+    <div class="container entete-barre">
         <a class="marque" href="{{ route('accueil') }}"><img class="logo" src="{{ asset('images/logo/logo-vite-gourmand.svg') }}" alt="Vite &amp; Gourmand, accueil" width="227" height="32"></a>
-        <ul class="menu-principal list-unstyled">
-            <li><x-lien-menu route="accueil">Accueil</x-lien-menu></li>
-            <li><x-lien-menu route="menus">Nos menus</x-lien-menu></li>
-            <li><x-lien-menu route="contact">Contact</x-lien-menu></li>
-            @guest
-                <li><x-lien-menu route="connexion">Connexion</x-lien-menu></li>
-                <li><x-lien-menu route="inscription">Créer un compte</x-lien-menu></li>
-            @endguest
-            @auth
-                @if (auth()->user()->aRole(RoleUtilisateur::Employe, RoleUtilisateur::Administrateur))
-                    <li><x-lien-menu route="employe.accueil">Espace employé</x-lien-menu></li>
-                    @if (auth()->user()->aRole(RoleUtilisateur::Administrateur))
-                        <li><x-lien-menu route="admin.statistiques">Administration</x-lien-menu></li>
-                    @endif
-                @else
-                    <li><x-lien-menu route="commandes.liste">Mes commandes</x-lien-menu></li>
-                @endif
-                <li><x-lien-menu route="profil">Mon profil</x-lien-menu></li>
-                <li>
-                    <form method="post" action="{{ route('deconnexion') }}">
-                        @csrf
-                        <button class="bouton-lien" type="submit">Déconnexion</button>
-                    </form>
-                </li>
-            @endauth
-        </ul>
-    </nav>
+        {{-- Montré par menu.js. Sans JavaScript, le menu reste ouvert. --}}
+        <button class="entete-bouton entete-menu" type="button" aria-expanded="true" aria-controls="menu-site" hidden>
+            <span class="entete-ouvrir"><x-icone nom="menu" />Menu</span>
+            <span class="entete-fermer"><x-icone nom="fermer" />Fermer</span>
+        </button>
+        <div class="entete-liens" id="menu-site">
+            <nav aria-label="Navigation principale">
+                <ul class="entete-pages list-unstyled">
+                    <li><x-lien-menu route="accueil">Accueil</x-lien-menu></li>
+                    <li><x-lien-menu route="menus">Menus</x-lien-menu></li>
+                    <li><x-lien-menu route="contact">Contact</x-lien-menu></li>
+                </ul>
+            </nav>
+            <ul class="entete-compte list-unstyled" aria-label="Compte">
+                @foreach ($boutons as $route => $texte)
+                    <li><a class="entete-bouton {{ $couleurs[$route] ?? '' }}" href="{{ route($route) }}" @if (request()->routeIs($route)) aria-current="page" @endif>{{ $texte }}</a></li>
+                @endforeach
+                @auth
+                    <li>
+                        <form method="post" action="{{ route('deconnexion') }}">
+                            @csrf
+                            <button class="entete-bouton entete-bouton-terracotta" type="submit">Déconnexion</button>
+                        </form>
+                    </li>
+                @endauth
+            </ul>
+        </div>
+    </div>
 </header>

@@ -276,3 +276,28 @@ Branche `feat/design-equipe`, 2 janvier 2027.
 - **Fichiers** : `equipe/commandes/liste.blade.php`, `equipe/commandes/detail.blade.php`, `public/css/equipe.css`.
 - **Preuve** : `PresentationCommandesTest`, 16 tests ajoutés ; 369 tests réussis, contre 353 avant. Dans Chrome, la liste et le détail pour les huit statuts, de 1440 à 320 pixels : aucun débordement horizontal, contrastes d'au moins 4,5, aucune erreur dans la console.
 - **Compétences DWWM** : maquetter des interfaces utilisateur ; interfaces statiques et adaptables ; interfaces dynamiques.
+
+## Design du site public
+
+Branche `feat/design-public`, 2 janvier 2027.
+
+### En-tête, accueil, carrousel et pied de page
+
+- **Besoin** : reprendre l'esprit de l'ancien site sur quatre points : l'en-tête, le carrousel, l'accueil et le pied de page. Les textes et les données de l'application restent les mêmes.
+- **En-tête** : les pages au centre, les boutons du compte à droite. Chaque personne voit seulement ses boutons ; les routes gardent leur propre contrôle. En dessous de 75rem, un bouton « Menu » ouvre les liens. Sans JavaScript, ils restent visibles.
+- **Carrousel** : un seul composant Blade pour l'accueil et la fiche d'un menu. Photos au format 3/2, une toutes les six secondes. Dans la photo : un trait par photo, qui est un vrai bouton, et un bouton pause toujours visible. Les flèches apparaissent au survol de la souris ou au clavier ; elles ne sont pas affichées sur un appareil sans souris. Le défilement s'arrête dès que la personne change de photo ou arrive au clavier, et attend pendant le survol. Le numéro de la photo est caché à l'écran, mais lu par les lecteurs d'écran. Il ne démarre pas seul si la personne a demandé moins d'animations. Une fiche avec une seule photo montre une simple image, sans script.
+- **Accueil** : une icône au-dessus de chaque atout, et une photo à côté des trois engagements. Les mots des atouts et des engagements n'ont pas changé.
+- **Pied de page** : quatre colonnes sur ordinateur, deux sur tablette, une sur téléphone. Les icônes des réseaux sociaux n'ont pas de lien, car il n'y a pas encore d'adresse.
+- **Sources** : icônes Bootstrap Icons 1.11.3, licence MIT, écrites en SVG dans un composant ; photo de la cuisine : Unsplash. Aucune ressource n'est chargée depuis un autre site.
+- **Difficulté** : à 320 pixels, le bouton « Fermer », plus large que « Menu », passait sous le logo à l'ouverture. Correction : un bouton un peu plus étroit.
+- **Autre difficulté** : une barre de défilement grise était visible sous la photo du carrousel. Elle n'apparaissait pas dans les captures automatiques, car le navigateur de test était lancé avec une option qui cache les barres. Elle était visible dans un vrai navigateur. Correction : le CSS retire la barre quand le script fonctionne ; sans JavaScript, elle reste. Les contrôles sont refaits sans cette option.
+- **Fichiers** : `accueil.blade.php`, `partiels/entete.blade.php`, `partiels/pied.blade.php`, `layouts/public.blade.php`, `menus/detail.blade.php`, `components/carrousel.blade.php`, `components/icone.blade.php`, `public/css/app.css`, `public/js/carrousel.js`, `public/js/menu.js`, `public/images/accueil/engagement.jpg`.
+- **Preuve** : `SitePublicTest`, 13 tests ajoutés ; 382 tests réussis, contre 369 avant. Dans Chrome, les pages publiques de 1440 à 320 pixels : aucun débordement horizontal, contrastes des textes d'au moins 4,5. Carrousel : barre de 15 pixels mesurée avant la correction, 0 après. Les pages de l'équipe sont identiques avant et après le changement de `app.css`.
+- **Compétences DWWM** : maquetter des interfaces utilisateur ; interfaces statiques et adaptables ; interfaces dynamiques.
+
+### Correction : saisie des dates du Dashboard
+
+- **Problème** : dans les champs « Du » et « Au », taper l'année 2026 envoyait le filtre dès le premier chiffre, avec l'année 0002. La page se rechargeait et la saisie était perdue.
+- **Cause** : dans `statistiques.js`, l'événement `change` lançait le filtre pour tous les champs.
+- **Correction** : une date attend le bouton « Filtrer » ou la touche Entrée. La liste « Menu » filtre toujours tout de suite.
+- **Preuve** : dans Chrome, deux dates tapées touche par touche. Avant, cinq filtres envoyés et la page rechargée ; après, aucune requête avant « Filtrer » et les deux dates complètes. 382 tests réussis.
